@@ -1,0 +1,19 @@
+{
+  "name": "eventhub",
+  "version": "1.0.0",
+  "description": "EventHub — Full-Stack MERN Event Management & Moderation System",
+  "private": true,
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd Frontendd && npm run dev",
+    "seed": "cd backend && npm run seed",
+    "install:all": "cd backend && npm install && cd ../Frontendd && npm install"
+  },
+  "keywords": [
+    "eventhub",
+    "mern",
+    "events",
+    "moderation"
+  ],
+  "license": "ISC"
+}
