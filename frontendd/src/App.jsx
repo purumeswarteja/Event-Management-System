@@ -26,10 +26,10 @@ const ProtectedRoute = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-10 w-10 rounded-full border-4 border-purple-600 border-t-transparent animate-spin" />
-          <p className="text-xs text-gray-500 font-medium">Loading EventHub...</p>
+          <div className="h-10 w-10 rounded-full border-4 border-purple-500 border-t-transparent animate-spin" />
+          <p className="text-xs text-slate-400 font-medium">Loading EventHub...</p>
         </div>
       </div>
     );
@@ -96,7 +96,7 @@ const App = () => {
         }}
       />
 
-      <div className="min-h-screen flex flex-col bg-white text-gray-900 font-sans antialiased selection:bg-purple-100 selection:text-purple-900">
+      <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans antialiased selection:bg-purple-900 selection:text-purple-200">
         <Navbar />
 
         <main className="flex-grow">

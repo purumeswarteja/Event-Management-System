@@ -103,17 +103,17 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col my-auto max-h-[92vh]"
+        className="relative w-full max-w-3xl bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-800 text-slate-100 flex flex-col my-auto max-h-[92vh]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/80">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
               <PieChart className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-gray-900 text-base">Attendance Management Report</h3>
-              <p className="text-xs text-gray-500 truncate max-w-md">{data?.event?.title}</p>
+              <h3 className="font-bold text-white text-base">Attendance Management Report</h3>
+              <p className="text-xs text-slate-400 truncate max-w-md">{data?.event?.title}</p>
             </div>
           </div>
 
@@ -129,7 +129,7 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-full hover:bg-gray-200 text-gray-500 transition-colors"
+              className="p-1.5 rounded-full hover:bg-gray-200 text-slate-400 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -141,7 +141,7 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
           {loading ? (
             <div className="py-16 text-center">
               <div className="w-8 h-8 rounded-full border-2 border-purple-600 border-t-transparent animate-spin mx-auto mb-2" />
-              <p className="text-xs text-gray-500">Loading attendance data...</p>
+              <p className="text-xs text-slate-400">Loading attendance data...</p>
             </div>
           ) : (
             <>
@@ -151,17 +151,17 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
                   <p className="text-[11px] font-semibold text-purple-600 uppercase tracking-wider">
                     Total Registered
                   </p>
-                  <p className="text-2xl font-black text-gray-900 mt-1">
+                  <p className="text-2xl font-black text-white mt-1">
                     {summary.totalRegistered}
                   </p>
-                  <p className="text-[10px] text-gray-500 mt-0.5">Capacity: {data?.event?.capacity}</p>
+                  <p className="text-[10px] text-slate-400 mt-0.5">Capacity: {data?.event?.capacity}</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100">
                   <p className="text-[11px] font-semibold text-emerald-600 uppercase tracking-wider">
                     Checked In
                   </p>
-                  <p className="text-2xl font-black text-gray-900 mt-1">
+                  <p className="text-2xl font-black text-white mt-1">
                     {summary.totalCheckedIn}
                   </p>
                   <p className="text-[10px] text-emerald-600 font-semibold mt-0.5">
@@ -173,10 +173,10 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
                   <p className="text-[11px] font-semibold text-amber-600 uppercase tracking-wider">
                     Pending Check-in
                   </p>
-                  <p className="text-2xl font-black text-gray-900 mt-1">
+                  <p className="text-2xl font-black text-white mt-1">
                     {summary.notCheckedIn}
                   </p>
-                  <p className="text-[10px] text-gray-500 mt-0.5">Not yet arrived</p>
+                  <p className="text-[10px] text-slate-400 mt-0.5">Not yet arrived</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100">
@@ -184,7 +184,7 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
                     Attendance Rate
                   </p>
                   <div className="flex items-center gap-2 mt-1">
-                    <p className="text-2xl font-black text-gray-900">
+                    <p className="text-2xl font-black text-white">
                       {summary.attendancePercentage}%
                     </p>
                   </div>
@@ -198,14 +198,14 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
               </div>
 
               {/* Filter Tabs */}
-              <div className="flex items-center justify-between border-b border-gray-100 pb-2">
+              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                 <div className="flex items-center gap-2 text-xs">
                   <button
                     onClick={() => setFilter("all")}
                     className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
                       filter === "all"
                         ? "bg-purple-600 text-white"
-                        : "text-gray-600 hover:bg-gray-100"
+                        : "text-slate-400 hover:bg-slate-800"
                     }`}
                   >
                     All ({data?.participants?.length || 0})
@@ -215,7 +215,7 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
                     className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
                       filter === "checked_in"
                         ? "bg-emerald-600 text-white"
-                        : "text-gray-600 hover:bg-gray-100"
+                        : "text-slate-400 hover:bg-slate-800"
                     }`}
                   >
                     Checked In ({summary.totalCheckedIn})
@@ -225,27 +225,27 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
                     className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
                       filter === "registered"
                         ? "bg-amber-600 text-white"
-                        : "text-gray-600 hover:bg-gray-100"
+                        : "text-slate-400 hover:bg-slate-800"
                     }`}
                   >
                     Pending ({summary.notCheckedIn})
                   </button>
                 </div>
 
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-slate-500">
                   Showing {filteredParticipants.length} attendees
                 </span>
               </div>
 
               {/* Participants Table */}
               {filteredParticipants.length === 0 ? (
-                <div className="py-12 text-center text-gray-400 text-xs">
+                <div className="py-12 text-center text-slate-500 text-xs">
                   No participants matching this status.
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-2xl border border-gray-100">
+                <div className="overflow-x-auto rounded-2xl border border-slate-800">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-gray-50 text-gray-500 font-semibold border-b border-gray-100">
+                    <thead className="bg-slate-950/60 text-slate-400 font-semibold border-b border-slate-800">
                       <tr>
                         <th className="px-4 py-3">Participant</th>
                         <th className="px-4 py-3">Registration Date</th>
@@ -255,7 +255,7 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
                     </thead>
                     <tbody className="divide-y divide-gray-100">
                       {filteredParticipants.map((p, idx) => (
-                        <tr key={idx} className="hover:bg-gray-50/50">
+                        <tr key={idx} className="hover:bg-slate-950/60">
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2.5">
                               <img
@@ -269,13 +269,13 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
                                 className="w-7 h-7 rounded-full object-cover ring-1 ring-purple-100"
                               />
                               <div>
-                                <p className="font-bold text-gray-900">{p.name}</p>
-                                <p className="text-[11px] text-gray-400">{p.email}</p>
+                                <p className="font-bold text-white">{p.name}</p>
+                                <p className="text-[11px] text-slate-500">{p.email}</p>
                               </div>
                             </div>
                           </td>
 
-                          <td className="px-4 py-3 text-gray-600">
+                          <td className="px-4 py-3 text-slate-400">
                             {p.registeredAt
                               ? new Date(p.registeredAt).toLocaleDateString("en-US", {
                                   month: "short",
@@ -303,7 +303,7 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
                             )}
                           </td>
 
-                          <td className="px-4 py-3 font-mono text-[11px] text-gray-600">
+                          <td className="px-4 py-3 font-mono text-[11px] text-slate-400">
                             {p.checkedInAt
                               ? new Date(p.checkedInAt).toLocaleTimeString([], {
                                   hour: "2-digit",
@@ -322,10 +322,10 @@ export default function AttendanceReportModal({ eventId, isOpen, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-gray-50 border-t border-gray-100 flex justify-end">
+        <div className="p-4 bg-slate-950/60 border-t border-slate-800 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-semibold transition-colors"
+            className="px-5 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 text-slate-300 text-xs font-semibold transition-colors"
           >
             Close
           </button>

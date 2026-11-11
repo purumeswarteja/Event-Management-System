@@ -27,6 +27,11 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  // If on Admin routes, AdminDashboard / AdminLogin have their own dedicated aligned navbar
+  if (location.pathname.startsWith("/admin")) {
+    return null;
+  }
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -67,31 +72,31 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 py-3"
-          : "bg-white/80 backdrop-blur-sm py-4 border-b border-gray-100/50"
+          ? "bg-slate-950/95 backdrop-blur-md shadow-lg shadow-black/40 border-b border-slate-800/80 py-3"
+          : "bg-slate-950/80 backdrop-blur-sm py-4 border-b border-slate-800/50"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           {/* Logo */}
           <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2.5 group flex-shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-700 via-indigo-600 to-purple-500 flex items-center justify-center text-white shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-purple-500 flex items-center justify-center text-white shadow-lg shadow-purple-900/40 group-hover:scale-105 transition-transform border border-purple-400/20">
               <Calendar className="w-5 h-5 text-white" />
             </div>
-            <span className="text-2xl font-bold tracking-tight bg-gradient-to-r from-purple-800 via-indigo-700 to-purple-600 bg-clip-text text-transparent">
+            <span className="text-2xl font-bold tracking-tight bg-gradient-to-r from-purple-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
               EventHub
             </span>
           </Link>
 
-          {/* Desktop Navigation Links - ONLY shown for guests (before login) */}
+          {/* Desktop Navigation Links - Shown for guests */}
           {!user && (
             <div className="hidden md:flex items-center space-x-7 text-sm font-medium">
               <Link
                 to="/"
-                className={`transition-colors hover:text-purple-600 ${
+                className={`transition-colors hover:text-purple-400 ${
                   isHomeActive
-                    ? "text-purple-600 font-semibold border-b-2 border-purple-600 pb-1"
-                    : "text-gray-600"
+                    ? "text-purple-400 font-semibold border-b-2 border-purple-500 pb-1"
+                    : "text-slate-300"
                 }`}
               >
                 Home
@@ -99,20 +104,32 @@ export default function Navbar() {
 
               <button
                 onClick={handleCreateEventClick}
-                className="transition-colors hover:text-purple-600 font-medium cursor-pointer text-gray-600"
+                className="transition-colors hover:text-purple-400 font-medium cursor-pointer text-slate-300"
               >
                 Create Event
               </button>
 
               <Link
                 to="/about-us"
-                className={`transition-colors hover:text-purple-600 ${
+                className={`transition-colors hover:text-purple-400 ${
                   location.pathname === "/about-us"
-                    ? "text-purple-600 font-semibold border-b-2 border-purple-600 pb-1"
-                    : "text-gray-600"
+                    ? "text-purple-400 font-semibold border-b-2 border-purple-500 pb-1"
+                    : "text-slate-300"
                 }`}
               >
                 About
+              </Link>
+
+              <Link
+                to="/admin/login"
+                className={`transition-colors hover:text-purple-300 flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-purple-500/30 text-xs font-semibold ${
+                  location.pathname === "/admin/login"
+                    ? "text-purple-300 border-purple-500"
+                    : "text-slate-400"
+                }`}
+              >
+                <ShieldAlert className="w-3.5 h-3.5 text-purple-400" />
+                <span>Admin</span>
               </Link>
             </div>
           )}
@@ -124,7 +141,7 @@ export default function Navbar() {
                 {user.role === 'admin' && (
                   <Link
                     to="/admin/dashboard"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 text-purple-300 border border-purple-500/30 text-xs font-bold hover:bg-slate-800 transition-all shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 text-purple-300 border border-purple-500/40 text-xs font-bold hover:bg-slate-800 transition-all shadow-md shadow-purple-950/50"
                   >
                     <ShieldAlert className="w-3.5 h-3.5 text-purple-400" />
                     <span>Admin Console</span>
@@ -135,7 +152,7 @@ export default function Navbar() {
                 <div className="relative">
                   <button
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                    className="flex items-center gap-2 p-1.5 pl-2.5 pr-3 rounded-full border border-gray-200 hover:border-purple-300 bg-white transition-all shadow-sm cursor-pointer hover:bg-purple-50/40"
+                    className="flex items-center gap-2 p-1.5 pl-2.5 pr-3 rounded-full border border-slate-800 hover:border-purple-500/50 bg-slate-900/90 transition-all shadow-md cursor-pointer hover:bg-slate-800"
                   >
                     <img
                       src={
@@ -143,56 +160,56 @@ export default function Navbar() {
                         `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(user.name)}&backgroundColor=6366f1`
                       }
                       alt={user.name}
-                      className="w-7 h-7 rounded-full object-cover ring-1 ring-purple-200"
+                      className="w-7 h-7 rounded-full object-cover ring-1 ring-purple-500/40"
                     />
-                    <span className="text-xs font-bold text-gray-800 max-w-[120px] truncate">
+                    <span className="text-xs font-bold text-slate-200 max-w-[120px] truncate">
                       {user.name}
                     </span>
-                    <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+                    <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
                   </button>
 
                   {isDropdownOpen && (
                     <div
-                      className="absolute right-0 mt-2 w-56 rounded-2xl bg-white shadow-xl border border-gray-100 py-2 z-50 text-sm animate-in fade-in zoom-in-95 duration-150"
+                      className="absolute right-0 mt-2 w-56 rounded-2xl bg-slate-900 shadow-2xl border border-slate-800 py-2 z-50 text-sm animate-in fade-in zoom-in-95 duration-150"
                       onClick={() => setIsDropdownOpen(false)}
                     >
-                      <div className="px-4 py-2.5 border-b border-gray-100 bg-purple-50/30">
-                        <p className="font-bold text-gray-900 truncate text-xs">{user.name}</p>
-                        <p className="text-[11px] text-gray-500 truncate">{user.email}</p>
+                      <div className="px-4 py-2.5 border-b border-slate-800 bg-slate-950/60">
+                        <p className="font-bold text-slate-100 truncate text-xs">{user.name}</p>
+                        <p className="text-[11px] text-slate-400 truncate">{user.email}</p>
                       </div>
 
                       <Link
                         to="/dashboard?tab=profile"
-                        className="flex items-center gap-2.5 px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-700 text-xs font-medium"
+                        className="flex items-center gap-2.5 px-4 py-2 text-slate-300 hover:bg-slate-800 hover:text-purple-300 text-xs font-medium"
                       >
-                        <User className="w-4 h-4 text-purple-600" />
+                        <User className="w-4 h-4 text-purple-400" />
                         <span>Profile &amp; Settings</span>
                       </Link>
 
                       {user.role === 'admin' && (
                         <Link
                           to="/admin/dashboard"
-                          className="flex items-center gap-2.5 px-4 py-2 text-purple-700 hover:bg-purple-50 text-xs font-bold"
+                          className="flex items-center gap-2.5 px-4 py-2 text-purple-300 hover:bg-slate-800 text-xs font-bold"
                         >
-                          <ShieldAlert className="w-4 h-4 text-purple-600" />
+                          <ShieldAlert className="w-4 h-4 text-purple-400" />
                           <span>Admin Dashboard</span>
                         </Link>
                       )}
 
                       <Link
                         to="/about-us"
-                        className="flex items-center gap-2.5 px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-700 text-xs font-medium"
+                        className="flex items-center gap-2.5 px-4 py-2 text-slate-300 hover:bg-slate-800 hover:text-purple-300 text-xs font-medium"
                       >
                         <span>About EventHub</span>
                       </Link>
 
-                      <div className="border-t border-gray-100 my-1"></div>
+                      <div className="border-t border-slate-800 my-1"></div>
 
                       <button
                         onClick={() => logout(navigate)}
-                        className="w-full text-left flex items-center gap-2.5 px-4 py-2 text-red-600 hover:bg-red-50 text-xs font-semibold cursor-pointer"
+                        className="w-full text-left flex items-center gap-2.5 px-4 py-2 text-rose-400 hover:bg-rose-950/30 text-xs font-semibold cursor-pointer"
                       >
-                        <LogOut className="w-4 h-4 text-red-500" />
+                        <LogOut className="w-4 h-4 text-rose-400" />
                         <span>Log out</span>
                       </button>
                     </div>
@@ -203,13 +220,13 @@ export default function Navbar() {
               <div className="flex items-center gap-2.5">
                 <Link
                   to="/login"
-                  className="px-4 py-1.5 rounded-lg border border-purple-200 text-purple-700 hover:bg-purple-50 font-medium text-sm transition-all"
+                  className="px-4 py-1.5 rounded-xl border border-slate-700 text-slate-200 hover:text-white hover:border-purple-500/60 hover:bg-slate-900 font-medium text-xs sm:text-sm transition-all"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
-                  className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-purple-700 to-indigo-600 text-white font-medium text-sm shadow-sm hover:shadow-purple-500/25 hover:from-purple-800 hover:to-indigo-700 transition-all hover:scale-105 active:scale-95"
+                  className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-medium text-xs sm:text-sm shadow-md shadow-purple-900/40 hover:from-purple-500 hover:to-indigo-500 transition-all hover:scale-105 active:scale-95"
                 >
                   Sign Up
                 </Link>
@@ -221,7 +238,7 @@ export default function Navbar() {
           <div className="flex md:hidden items-center">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 rounded-lg text-gray-600 hover:text-purple-600 hover:bg-purple-50 focus:outline-none"
+              className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -231,111 +248,114 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-gray-100 px-4 pt-3 pb-6 space-y-3 animate-in slide-in-from-top duration-200">
+        <div className="md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3 animate-in slide-in-from-top duration-200">
           {!user ? (
             <>
               <form onSubmit={handleSearchSubmit} className="relative w-full mb-3">
-                <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Search events..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500"
+                  className="w-full pl-9 pr-4 py-2 text-sm rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
                 />
               </form>
 
               <Link
                 to="/"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-700"
+                className="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
               >
                 Home
               </Link>
               <button
                 onClick={handleCreateEventClick}
-                className="w-full text-left px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-700"
+                className="w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
               >
                 Create Event
               </button>
               <Link
                 to="/about-us"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-700"
+                className="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
               >
                 About
               </Link>
-
-              <div className="pt-3 border-t border-gray-100 grid grid-cols-2 gap-2">
+              <Link
+                to="/admin/login"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg text-base font-medium text-purple-300 hover:bg-slate-800"
+              >
+                <ShieldAlert className="w-4 h-4 text-purple-400" />
+                <span>Admin Portal</span>
+              </Link>
+              <div className="pt-2 flex items-center gap-3">
                 <Link
                   to="/login"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-center py-2 rounded-lg border border-purple-200 text-purple-700 font-medium text-sm hover:bg-purple-50"
+                  className="flex-1 text-center py-2 rounded-xl border border-slate-700 text-slate-200 text-sm font-medium"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-center py-2 rounded-lg bg-purple-600 text-white font-medium text-sm hover:bg-purple-700"
+                  className="flex-1 text-center py-2 rounded-xl bg-purple-600 text-white text-sm font-semibold"
                 >
                   Sign Up
                 </Link>
               </div>
             </>
           ) : (
-            <div className="space-y-3">
-              <div className="px-3 py-2.5 bg-purple-50/60 rounded-xl flex items-center gap-3">
-                <img
-                  src={
-                    user.profileImage ||
-                    `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(user.name)}&backgroundColor=6366f1`
-                  }
-                  alt={user.name}
-                  className="w-9 h-9 rounded-full object-cover ring-2 ring-purple-200"
-                />
-                <div className="min-w-0">
-                  <p className="font-bold text-sm text-gray-900 truncate">{user.name}</p>
-                  <p className="text-xs text-gray-500 truncate">{user.email}</p>
-                </div>
-              </div>
-
-              <div className="space-y-1">
+            <div className="space-y-1">
+              <Link
+                to="/dashboard?tab=overview"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
+              >
+                Dashboard Overview
+              </Link>
+              <Link
+                to="/dashboard?tab=explore"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
+              >
+                Explore Events
+              </Link>
+              <Link
+                to="/dashboard?tab=tickets"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
+              >
+                My QR Tickets
+              </Link>
+              <Link
+                to="/dashboard?tab=my-events"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
+              >
+                My Created Events
+              </Link>
+              {user.role === 'admin' && (
                 <Link
-                  to="/dashboard?tab=overview"
+                  to="/admin/dashboard"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-700"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-bold text-purple-300 hover:bg-slate-800"
                 >
-                  Dashboard
+                  <ShieldAlert className="w-4 h-4 text-purple-400" />
+                  <span>Admin Dashboard</span>
                 </Link>
-                <Link
-                  to="/dashboard?tab=profile"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-700"
-                >
-                  Profile &amp; Settings
-                </Link>
-                <Link
-                  to="/about-us"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-700"
-                >
-                  About
-                </Link>
-              </div>
-
-              <div className="pt-2 border-t border-gray-100">
-                <button
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    logout(navigate);
-                  }}
-                  className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-red-200 text-red-600 font-semibold text-xs hover:bg-red-50 cursor-pointer"
-                >
-                  <LogOut className="w-4 h-4" />
-                  <span>Log out</span>
-                </button>
-              </div>
+              )}
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  logout(navigate);
+                }}
+                className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-rose-400 hover:bg-rose-950/30"
+              >
+                Log Out
+              </button>
             </div>
           )}
         </div>

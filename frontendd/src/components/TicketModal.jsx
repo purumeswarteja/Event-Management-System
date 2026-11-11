@@ -74,12 +74,12 @@ export default function TicketModal({ ticket, isOpen, onClose }) {
       {/* Modal Dialog (Compact & No scroll needed) */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col"
+        className="relative w-full max-w-sm bg-slate-900 rounded-3xl shadow-2xl border border-slate-800 text-slate-100 overflow-hidden flex flex-col"
       >
         {/* Ticket Card Container (for downloading and viewing) */}
-        <div ref={ticketRef} className="p-5 bg-gradient-to-b from-purple-50/50 via-white to-purple-50/30">
+        <div ref={ticketRef} className="p-5 bg-slate-900">
           {/* Header Row: Logo & Close Button */}
-          <div className="flex items-center justify-between pb-3 border-b border-dashed border-purple-200">
+          <div className="flex items-center justify-between pb-3 border-b border-dashed border-purple-900/60">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-purple-700 to-indigo-600 flex items-center justify-center text-white shadow-sm">
                 <Calendar className="w-4 h-4 text-white" />
@@ -90,12 +90,12 @@ export default function TicketModal({ ticket, isOpen, onClose }) {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-800/40 text-[10px] font-bold">
                 {event.category || "Pass"}
               </span>
               <button
                 onClick={onClose}
-                className="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-900 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 title="Close"
               >
                 <X className="w-4 h-4" />
@@ -105,16 +105,16 @@ export default function TicketModal({ ticket, isOpen, onClose }) {
 
           {/* Event Title & Venue */}
           <div className="text-center pt-3 pb-1">
-            <h3 className="text-lg font-black text-gray-900 tracking-tight leading-snug line-clamp-1">
+            <h3 className="text-lg font-black text-white tracking-tight leading-snug line-clamp-1">
               {event.title || "Featured Event"}
             </h3>
-            <p className="text-xs text-gray-500 font-medium truncate mt-0.5">
+            <p className="text-xs text-slate-400 font-medium truncate mt-0.5">
               {event.venue || "Campus Venue"}
             </p>
           </div>
 
           {/* High Resolution QR Code */}
-          <div className="my-3 mx-auto w-36 h-36 bg-white p-2 rounded-2xl border-2 border-purple-200 shadow-sm flex items-center justify-center">
+          <div className="my-3 mx-auto w-36 h-36 bg-white p-2 rounded-2xl border-2 border-purple-500/40 shadow-sm flex items-center justify-center">
             <img
               src={qrSrc}
               alt="Ticket QR Code"
@@ -127,7 +127,7 @@ export default function TicketModal({ ticket, isOpen, onClose }) {
           <div className="bg-white rounded-xl p-3 border border-purple-100 text-xs shadow-inner grid grid-cols-2 gap-2 text-left">
             <div>
               <p className="text-[10px] text-gray-400 font-medium">Participant</p>
-              <p className="font-bold text-gray-900 truncate">
+              <p className="font-bold text-white truncate">
                 {participant.name || "Attendee"}
               </p>
             </div>
@@ -179,7 +179,7 @@ export default function TicketModal({ ticket, isOpen, onClose }) {
         <div className="px-5 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between gap-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 text-xs font-semibold transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl border border-gray-300 text-slate-200 hover:bg-gray-100 text-xs font-semibold transition-colors cursor-pointer"
           >
             Close
           </button>

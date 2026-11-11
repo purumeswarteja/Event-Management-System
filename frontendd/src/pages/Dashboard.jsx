@@ -548,10 +548,10 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50/60 pt-24 pb-16">
+    <div className="min-h-screen bg-slate-950 text-slate-100 pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Dashboard Navigation Tabs */}
-        <div className="bg-white rounded-2xl p-2 shadow-sm border border-gray-200/80 mb-8 overflow-x-auto flex items-center gap-1.5 scrollbar-none">
+        <div className="bg-slate-900 rounded-3xl p-2 shadow-xl border border-slate-800 mb-8 overflow-x-auto flex items-center gap-1.5 scrollbar-none">
           {navTabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -562,10 +562,10 @@ export default function Dashboard() {
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all whitespace-nowrap ${
                   isActive
                     ? "bg-purple-700 text-white shadow-sm shadow-purple-600/20"
-                    : "text-gray-600 hover:text-purple-700 hover:bg-purple-50/60"
+                    : "text-slate-400 hover:text-purple-300 hover:bg-slate-800/80"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-white" : "text-gray-400"}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-white" : "text-slate-500"}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -618,54 +618,54 @@ export default function Dashboard() {
 
             {/* 4 Stat Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm flex items-center justify-between">
+              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Events Created</p>
-                  <p className="text-3xl font-black text-gray-900 mt-1">
+                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Events Created</p>
+                  <p className="text-3xl font-black text-white mt-1">
                     {stats?.stats?.eventsCreated || 0}
                   </p>
                   <p className="text-[11px] text-purple-600 font-semibold mt-0.5">By you as Organizer</p>
                 </div>
-                <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-purple-950/80 text-purple-300 border border-purple-800/40 flex items-center justify-center">
                   <CalendarDays className="w-6 h-6" />
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm flex items-center justify-between">
+              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Events Registered</p>
-                  <p className="text-3xl font-black text-gray-900 mt-1">
+                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Events Registered</p>
+                  <p className="text-3xl font-black text-white mt-1">
                     {stats?.stats?.eventsRegistered || 0}
                   </p>
                   <p className="text-[11px] text-emerald-600 font-semibold mt-0.5">Active Registrations</p>
                 </div>
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-950/80 text-emerald-300 border border-emerald-800/40 flex items-center justify-center">
                   <ClipboardList className="w-6 h-6" />
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm flex items-center justify-between">
+              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Upcoming Events</p>
-                  <p className="text-3xl font-black text-gray-900 mt-1">
+                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Upcoming Events</p>
+                  <p className="text-3xl font-black text-white mt-1">
                     {stats?.stats?.upcomingRegistrationsCount || 0}
                   </p>
                   <p className="text-[11px] text-indigo-600 font-semibold mt-0.5">Scheduled to Attend</p>
                 </div>
-                <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-indigo-950/80 text-indigo-300 border border-indigo-800/40 flex items-center justify-center">
                   <Calendar className="w-6 h-6" />
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm flex items-center justify-between">
+              <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">QR Tickets Ready</p>
-                  <p className="text-3xl font-black text-gray-900 mt-1">
+                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">QR Tickets Ready</p>
+                  <p className="text-3xl font-black text-white mt-1">
                     {stats?.stats?.eventsRegistered || 0}
                   </p>
                   <p className="text-[11px] text-amber-600 font-semibold mt-0.5">Verified &amp; Scannable</p>
                 </div>
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-amber-950/80 text-amber-300 border border-amber-800/40 flex items-center justify-center">
                   <Ticket className="w-6 h-6" />
                 </div>
               </div>
@@ -676,7 +676,7 @@ export default function Dashboard() {
               {/* Left: Upcoming Registrations */}
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-white flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-purple-600" />
                     Upcoming Registrations
                   </h3>
@@ -689,7 +689,7 @@ export default function Dashboard() {
                 </div>
 
                 {stats?.upcomingRegistrations?.length === 0 ? (
-                  <div className="bg-white p-8 rounded-2xl border border-gray-200 text-center text-gray-400 text-xs">
+                  <div className="bg-slate-900 p-8 rounded-3xl border border-slate-800 text-center text-slate-500 text-xs">
                     No upcoming registrations found.{" "}
                     <button
                       onClick={() => setTab("explore")}
@@ -703,13 +703,13 @@ export default function Dashboard() {
                     {(stats?.upcomingRegistrations || []).map((r) => (
                       <div
                         key={r._id}
-                        className="bg-white p-4 rounded-2xl border border-gray-200 flex items-center justify-between hover:border-purple-300 transition-colors shadow-sm"
+                        className="bg-white p-4 rounded-2xl border border-slate-800 flex items-center justify-between hover:border-purple-300 transition-colors shadow-sm"
                       >
                         <div className="space-y-1">
-                          <h4 className="font-bold text-sm text-gray-900 truncate max-w-xs">
+                          <h4 className="font-bold text-sm text-white truncate max-w-xs">
                             {r.eventId?.title}
                           </h4>
-                          <div className="flex items-center gap-3 text-xs text-gray-500 font-medium">
+                          <div className="flex items-center gap-3 text-xs text-slate-400 font-medium">
                             <span className="flex items-center gap-1">
                               <Calendar className="w-3.5 h-3.5 text-purple-600" />
                               {new Date(r.eventId?.date).toLocaleDateString()}
@@ -731,7 +731,7 @@ export default function Dashboard() {
                               status: r.status,
                             });
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-700 text-xs font-bold hover:bg-purple-100 flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg bg-purple-950/80 text-purple-300 border border-purple-800/40 text-xs font-bold hover:bg-purple-100 flex items-center gap-1.5"
                         >
                           <QrCode className="w-3.5 h-3.5" />
                           <span>QR Ticket</span>
@@ -744,19 +744,19 @@ export default function Dashboard() {
 
               {/* Right: Recent Activities */}
               <div className="lg:col-span-5 space-y-4">
-                <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-purple-600" />
                   Recent Activities
                 </h3>
 
-                <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-3">
+                <div className="bg-slate-900 p-5 rounded-3xl border border-slate-800 shadow-sm space-y-3">
                   {stats?.activities?.length === 0 ? (
-                    <p className="text-gray-400 text-xs text-center py-6">
+                    <p className="text-slate-500 text-xs text-center py-6">
                       No recent activities recorded yet.
                     </p>
                   ) : (
                     (stats?.activities || []).map((act, i) => (
-                      <div key={i} className="flex items-start gap-3 pb-3 border-b border-gray-100 last:border-0 last:pb-0">
+                      <div key={i} className="flex items-start gap-3 pb-3 border-b border-slate-800/80 last:border-0 last:pb-0">
                         <div
                           className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs flex-shrink-0 mt-0.5 ${
                             act.type === "registration"
@@ -767,8 +767,8 @@ export default function Dashboard() {
                           {act.type === "registration" ? "🎟️" : "📅"}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs font-semibold text-gray-800 truncate">{act.text}</p>
-                          <p className="text-[10px] text-gray-400">
+                          <p className="text-xs font-semibold text-slate-200 truncate">{act.text}</p>
+                          <p className="text-[10px] text-slate-500">
                             {new Date(act.date).toLocaleDateString()} at{" "}
                             {new Date(act.date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                           </p>
@@ -819,17 +819,17 @@ export default function Dashboard() {
             </div>
 
             {/* Search & Filter Header Bar */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+            <div className="bg-slate-900 p-4 sm:p-5 rounded-3xl border border-slate-800 shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row gap-3 items-center">
                 <div className="relative flex-1 w-full">
-                  <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     placeholder="Search events by title, description, or keywords..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && fetchExploreEvents()}
-                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
@@ -842,7 +842,7 @@ export default function Dashboard() {
                       setDateFilter(newDate);
                       fetchExploreEvents({ dateFilter: newDate });
                     }}
-                    className="px-3 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white cursor-pointer"
+                    className="px-3 py-2.5 rounded-xl border border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 bg-slate-950 text-white cursor-pointer"
                   >
                     <option value="all">📅 All Dates</option>
                     <option value="today">Today</option>
@@ -856,7 +856,7 @@ export default function Dashboard() {
                     value={locationFilter}
                     onChange={(e) => setLocationFilter(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && fetchExploreEvents()}
-                    className="px-3 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-40"
+                    className="px-3 py-2.5 rounded-xl border border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-40"
                   />
 
                   <button
@@ -881,7 +881,7 @@ export default function Dashboard() {
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                         categoryFilter === cat
                           ? "bg-purple-100 text-purple-800 border border-purple-300"
-                          : "bg-gray-100 text-gray-600 hover:bg-gray-200/80"
+                          : "bg-slate-800 text-slate-400 hover:bg-gray-200/80"
                       }`}
                     >
                       {cat}
@@ -892,7 +892,7 @@ export default function Dashboard() {
             </div>
 
             {/* Featured Events Heading */}
-            <div className="flex items-center gap-2 text-gray-900 pt-2">
+            <div className="flex items-center gap-2 text-white pt-2">
               <Calendar className="w-5 h-5 text-purple-600" />
               <h3 className="text-xl font-bold tracking-tight">Featured Events</h3>
             </div>
@@ -901,14 +901,14 @@ export default function Dashboard() {
             {exploreLoading ? (
               <div className="space-y-4">
                 {[1, 2, 3].map((n) => (
-                  <div key={n} className="h-44 rounded-2xl bg-white border border-gray-200 animate-pulse p-6" />
+                  <div key={n} className="h-44 rounded-2xl bg-slate-900 border border-slate-800 animate-pulse p-6" />
                 ))}
               </div>
             ) : exploreEvents.length === 0 ? (
-              <div className="bg-white p-12 rounded-3xl border border-gray-200 text-center space-y-3">
+              <div className="bg-white p-12 rounded-3xl border border-slate-800 text-center space-y-3">
                 <Calendar className="w-12 h-12 text-gray-300 mx-auto" />
-                <h4 className="text-base font-bold text-gray-700">No events matched your search.</h4>
-                <p className="text-xs text-gray-400 max-w-sm mx-auto">
+                <h4 className="text-base font-bold text-slate-300">No events matched your search.</h4>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   Try adjusting your search keywords, clear the category filters, or create your own event!
                 </p>
                 <button
@@ -919,7 +919,7 @@ export default function Dashboard() {
                     setLocationFilter("");
                     fetchExploreEvents({ search: "", category: "All", dateFilter: "all", location: "" });
                   }}
-                  className="px-4 py-2 rounded-xl bg-purple-50 text-purple-700 font-semibold text-xs hover:bg-purple-100 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-purple-950/80 text-purple-300 border border-purple-800/40 font-semibold text-xs hover:bg-purple-100 cursor-pointer"
                 >
                   Clear Filters
                 </button>
@@ -969,7 +969,7 @@ export default function Dashboard() {
                     <div
                       key={ev._id}
                       onClick={() => setSelectedEventDetails(ev)}
-                      className="group bg-white border border-gray-200 hover:border-purple-300 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-all cursor-pointer"
+                      className="group bg-slate-900 border border-slate-800 hover:border-purple-300 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-all cursor-pointer"
                     >
                       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                         {/* Left: Avatar + Details */}
@@ -982,37 +982,37 @@ export default function Dashboard() {
 
                           <div className="space-y-2 flex-1">
                             <div>
-                              <h4 className="text-lg font-bold text-gray-900 group-hover:text-purple-700 transition-colors">
+                              <h4 className="text-lg font-bold text-white group-hover:text-purple-700 transition-colors">
                                 {ev.title}
                               </h4>
-                              <p className="text-sm text-gray-500 line-clamp-2 mt-0.5 font-normal">
+                              <p className="text-sm text-slate-400 line-clamp-2 mt-0.5 font-normal">
                                 {ev.description}
                               </p>
                             </div>
 
                             {/* Details Row: Date, Time, Venue */}
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-500 font-medium pt-1">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400 font-medium pt-1">
                               <span className="flex items-center gap-1.5">
-                                <Calendar className="w-3.5 h-3.5 text-gray-400" />
+                                <Calendar className="w-3.5 h-3.5 text-slate-500" />
                                 {dateStr}
                               </span>
                               <span className="flex items-center gap-1.5">
-                                <Clock className="w-3.5 h-3.5 text-gray-400" />
+                                <Clock className="w-3.5 h-3.5 text-slate-500" />
                                 {ev.startTime || "10:00 AM"} - {ev.endTime || "04:00 PM"}
                               </span>
                               <span className="flex items-center gap-1.5">
-                                <MapPin className="w-3.5 h-3.5 text-gray-400" />
+                                <MapPin className="w-3.5 h-3.5 text-slate-500" />
                                 {ev.venue}
                               </span>
                             </div>
 
                             {/* Badges Row: Category, Level, Rating, Tags */}
                             <div className="flex flex-wrap items-center gap-2 pt-1.5">
-                              <span className="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-semibold border border-blue-100">
+                              <span className="px-2.5 py-0.5 rounded-md bg-blue-950/80 text-blue-300 border border-blue-800/40 text-[11px] font-semibold border border-blue-100">
                                 {ev.category || "Technology"}
                               </span>
 
-                              <span className="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-semibold border border-amber-100">
+                              <span className="px-2.5 py-0.5 rounded-md bg-amber-950/80 text-amber-300 border border-amber-800/40 text-[11px] font-semibold border border-amber-100">
                                 Intermediate
                               </span>
 
@@ -1037,10 +1037,10 @@ export default function Dashboard() {
                         </div>
 
                         {/* Right: Capacity, Countdown, Organizer, Action Button */}
-                        <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between w-full lg:w-auto gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-gray-100 flex-shrink-0">
-                          <div className="flex items-center gap-4 text-xs font-semibold text-gray-600">
+                        <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between w-full lg:w-auto gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-800/80 flex-shrink-0">
+                          <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
                             <span className="flex items-center gap-1">
-                              <Users className="w-3.5 h-3.5 text-gray-400" />
+                              <Users className="w-3.5 h-3.5 text-slate-500" />
                               {ev.registeredCount || 0}/{ev.capacity || 100}
                             </span>
 
@@ -1051,9 +1051,9 @@ export default function Dashboard() {
                           </div>
 
                           <div className="flex items-center gap-3">
-                            <span className="text-xs text-gray-400 hidden sm:inline">
+                            <span className="text-xs text-slate-500 hidden sm:inline">
                               by{" "}
-                              <span className="font-medium text-gray-600">
+                              <span className="font-medium text-slate-400">
                                 {ev.organizerId?.name || "Dr. Sarah Johnson"}
                               </span>
                             </span>
@@ -1100,7 +1100,7 @@ export default function Dashboard() {
                                 <span>✔ Registered</span>
                               </button>
                             ) : isOrganizer ? (
-                              <span className="px-3.5 py-1.5 rounded-lg bg-purple-50 text-purple-700 text-xs font-semibold">
+                              <span className="px-3.5 py-1.5 rounded-lg bg-purple-950/80 text-purple-300 border border-purple-800/40 text-xs font-semibold">
                                 Your Event
                               </span>
                             ) : (
@@ -1134,8 +1134,8 @@ export default function Dashboard() {
           <div className="space-y-6 animate-in fade-in duration-200">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-gray-900">My Registrations</h3>
-                <p className="text-xs text-gray-500">
+                <h3 className="text-xl font-bold text-white">My Registrations</h3>
+                <p className="text-xs text-slate-400">
                   Track events you have signed up for, check ticket status, or cancel when permitted.
                 </p>
               </div>
@@ -1152,13 +1152,13 @@ export default function Dashboard() {
             {registrationsLoading ? (
               <div className="py-12 text-center">
                 <div className="w-8 h-8 rounded-full border-2 border-purple-600 border-t-transparent animate-spin mx-auto mb-2" />
-                <p className="text-xs text-gray-500">Loading your registrations...</p>
+                <p className="text-xs text-slate-400">Loading your registrations...</p>
               </div>
             ) : myRegistrations.length === 0 ? (
-              <div className="bg-white p-12 rounded-3xl border border-gray-200 text-center space-y-3">
+              <div className="bg-white p-12 rounded-3xl border border-slate-800 text-center space-y-3">
                 <ClipboardList className="w-12 h-12 text-gray-300 mx-auto" />
-                <h4 className="text-base font-bold text-gray-700">No Registrations Yet</h4>
-                <p className="text-xs text-gray-400 max-w-sm mx-auto">
+                <h4 className="text-base font-bold text-slate-300">No Registrations Yet</h4>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   Browse public events on EventHub and register to get your QR tickets.
                 </p>
                 <button
@@ -1169,10 +1169,10 @@ export default function Dashboard() {
                 </button>
               </div>
             ) : (
-              <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+              <div className="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-gray-50 text-gray-500 font-semibold border-b border-gray-200">
+                    <thead className="bg-slate-950/60 text-slate-400 font-semibold border-b border-slate-800">
                       <tr>
                         <th className="px-5 py-3.5">Event</th>
                         <th className="px-5 py-3.5">Date &amp; Venue</th>
@@ -1187,30 +1187,30 @@ export default function Dashboard() {
                         const isCheckedIn = reg.status === "checked_in";
 
                         return (
-                          <tr key={reg._id} className="hover:bg-gray-50/50">
+                          <tr key={reg._id} className="hover:bg-slate-950/60">
                             <td className="px-5 py-4">
-                              <p className="font-bold text-sm text-gray-900">{ev.title || "Event"}</p>
-                              <p className="text-[11px] text-gray-400">{ev.category || "General"}</p>
+                              <p className="font-bold text-sm text-white">{ev.title || "Event"}</p>
+                              <p className="text-[11px] text-slate-500">{ev.category || "General"}</p>
                             </td>
 
-                            <td className="px-5 py-4 text-gray-600">
+                            <td className="px-5 py-4 text-slate-400">
                               <p className="font-medium">
                                 {ev.date ? new Date(ev.date).toLocaleDateString() : "TBD"}
                               </p>
-                              <p className="text-[11px] text-gray-400 truncate max-w-xs">{ev.venue}</p>
+                              <p className="text-[11px] text-slate-500 truncate max-w-xs">{ev.venue}</p>
                             </td>
 
                             <td className="px-5 py-4">
                               {isCheckedIn ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800/40 font-bold border border-emerald-200">
                                   <CheckCircle2 className="w-3.5 h-3.5" /> Checked In
                                 </span>
                               ) : isCancelled ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-950/80 text-rose-300 border border-rose-800/40 font-bold border border-rose-200">
                                   Cancelled
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 font-bold border border-purple-200">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-950/80 text-purple-300 border border-purple-800/40 font-bold border border-purple-200">
                                   Registered
                                 </span>
                               )}
@@ -1228,7 +1228,7 @@ export default function Dashboard() {
                                       status: reg.status,
                                     });
                                   }}
-                                  className="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-700 hover:bg-purple-100 font-bold transition-colors inline-flex items-center gap-1"
+                                  className="px-3 py-1.5 rounded-lg bg-purple-950/80 text-purple-300 border border-purple-800/40 hover:bg-purple-100 font-bold transition-colors inline-flex items-center gap-1"
                                 >
                                   <QrCode className="w-3.5 h-3.5" />
                                   <span>View Ticket</span>
@@ -1261,8 +1261,8 @@ export default function Dashboard() {
         {activeTab === "tickets" && (
           <div className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <h3 className="text-xl font-bold text-gray-900">My QR Tickets</h3>
-              <p className="text-xs text-gray-500">
+              <h3 className="text-xl font-bold text-white">My QR Tickets</h3>
+              <p className="text-xs text-slate-400">
                 Your cryptographically verified event tickets. Download or present the QR code at entry.
               </p>
             </div>
@@ -1270,13 +1270,13 @@ export default function Dashboard() {
             {registrationsLoading ? (
               <div className="py-12 text-center">
                 <div className="w-8 h-8 rounded-full border-2 border-purple-600 border-t-transparent animate-spin mx-auto mb-2" />
-                <p className="text-xs text-gray-500">Loading your tickets...</p>
+                <p className="text-xs text-slate-400">Loading your tickets...</p>
               </div>
             ) : myTickets.length === 0 ? (
-              <div className="bg-white p-12 rounded-3xl border border-gray-200 text-center space-y-3">
+              <div className="bg-white p-12 rounded-3xl border border-slate-800 text-center space-y-3">
                 <Ticket className="w-12 h-12 text-gray-300 mx-auto" />
-                <h4 className="text-base font-bold text-gray-700">No Tickets Found</h4>
-                <p className="text-xs text-gray-400 max-w-sm mx-auto">
+                <h4 className="text-base font-bold text-slate-300">No Tickets Found</h4>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   When you register for an event, your unique QR ticket pass will automatically appear here.
                 </p>
                 <button
@@ -1298,28 +1298,28 @@ export default function Dashboard() {
                       className="bg-white rounded-3xl border-2 border-purple-100 hover:border-purple-300 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5"
                     >
                       <div className="space-y-4 text-center">
-                        <div className="flex items-center justify-between pb-3 border-b border-dashed border-gray-200">
+                        <div className="flex items-center justify-between pb-3 border-b border-dashed border-slate-800">
                           <span className="font-bold text-xs text-purple-900">EventHub Pass</span>
                           {isChecked ? (
-                            <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-200">
+                            <span className="px-2 py-0.5 rounded-full bg-blue-950/80 text-blue-300 border border-blue-800/40 text-[10px] font-bold border border-blue-200">
                               Checked In
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800/40 text-[10px] font-bold border border-emerald-200">
                               Valid Ticket
                             </span>
                           )}
                         </div>
 
                         <div>
-                          <h4 className="font-extrabold text-base text-gray-900 line-clamp-1">
+                          <h4 className="font-extrabold text-base text-white line-clamp-1">
                             {ev.title}
                           </h4>
-                          <p className="text-xs text-gray-500 mt-0.5 truncate">{ev.venue}</p>
+                          <p className="text-xs text-slate-400 mt-0.5 truncate">{ev.venue}</p>
                         </div>
 
                         {/* QR Code Container */}
-                        <div className="mx-auto w-40 h-40 bg-white p-2.5 rounded-2xl border border-gray-200 shadow-sm flex items-center justify-center">
+                        <div className="mx-auto w-40 h-40 bg-white p-2.5 rounded-2xl border border-slate-800 shadow-sm flex items-center justify-center">
                           <img
                             src={
                               t.qrCodeDataUrl ||
@@ -1330,7 +1330,7 @@ export default function Dashboard() {
                           />
                         </div>
 
-                        <div className="bg-gray-50 p-2.5 rounded-xl text-left text-xs space-y-1 text-gray-600">
+                        <div className="bg-slate-950/60 p-2.5 rounded-xl text-left text-xs space-y-1 text-slate-400">
                           <p>
                             <strong>Date:</strong> {ev.date ? new Date(ev.date).toLocaleDateString() : "TBD"}
                           </p>
@@ -1362,13 +1362,13 @@ export default function Dashboard() {
         {/* SECTION E: CREATE OR EDIT EVENT */}
         {/* ========================================================================= */}
         {activeTab === "create" && (
-          <div className="max-w-3xl mx-auto bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8 space-y-6 animate-in fade-in duration-200">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+          <div className="max-w-3xl mx-auto bg-slate-900 rounded-3xl border border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 animate-in fade-in duration-200">
+            <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
               <div>
-                <h3 className="text-xl font-bold text-gray-900">
+                <h3 className="text-xl font-bold text-white">
                   {editingEvent ? "Edit Event" : "Create New Event"}
                 </h3>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-xs text-slate-400 mt-0.5">
                   Publish public events and manage registrations. Every registered user can organize events!
                 </p>
               </div>
@@ -1376,7 +1376,7 @@ export default function Dashboard() {
               {editingEvent && (
                 <button
                   onClick={resetEventForm}
-                  className="px-3 py-1.5 rounded-lg border border-gray-300 text-gray-600 text-xs font-semibold hover:bg-gray-50"
+                  className="px-3 py-1.5 rounded-lg border border-gray-300 text-slate-400 text-xs font-semibold hover:bg-slate-950/60"
                 >
                   Cancel Edit
                 </button>
@@ -1392,7 +1392,7 @@ export default function Dashboard() {
             >
               {/* Title */}
               <div>
-                <label className="block font-bold text-gray-700 mb-1">
+                <label className="block font-bold text-slate-300 mb-1">
                   Event Title <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -1401,13 +1401,13 @@ export default function Dashboard() {
                   placeholder="e.g. AI & Cloud Computing Summit 2026"
                   value={eventForm.title}
                   onChange={(e) => setEventForm({ ...eventForm, title: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                 />
               </div>
 
               {/* Description */}
               <div>
-                <label className="block font-bold text-gray-700 mb-1">
+                <label className="block font-bold text-slate-300 mb-1">
                   Description <span className="text-red-500">*</span>
                 </label>
                 <textarea
@@ -1416,21 +1416,21 @@ export default function Dashboard() {
                   placeholder="Detailed description of the event agenda, topics, and speakers..."
                   value={eventForm.description}
                   onChange={(e) => setEventForm({ ...eventForm, description: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                 />
               </div>
 
               {/* Category & Banner */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">
+                  <label className="block font-bold text-slate-300 mb-1">
                     Category <span className="text-red-500">*</span>
                   </label>
                   <select
                     required
                     value={eventForm.category}
                     onChange={(e) => setEventForm({ ...eventForm, category: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 bg-slate-950 text-white border-slate-800"
                   >
                     <option value="" disabled>Select a Category</option>
                     <option value="Technology">Technology</option>
@@ -1445,13 +1445,13 @@ export default function Dashboard() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Banner Image URL</label>
+                  <label className="block font-bold text-slate-300 mb-1">Banner Image URL</label>
                   <input
                     type="url"
                     placeholder="https://images.unsplash.com/..."
                     value={eventForm.banner}
                     onChange={(e) => setEventForm({ ...eventForm, banner: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
               </div>
@@ -1459,7 +1459,7 @@ export default function Dashboard() {
               {/* Date & Times */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">
+                  <label className="block font-bold text-slate-300 mb-1">
                     Event Date <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -1467,29 +1467,29 @@ export default function Dashboard() {
                     required
                     value={eventForm.date}
                     onChange={(e) => setEventForm({ ...eventForm, date: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Start Time</label>
+                  <label className="block font-bold text-slate-300 mb-1">Start Time</label>
                   <input
                     type="text"
                     placeholder="10:00 AM"
                     value={eventForm.startTime}
                     onChange={(e) => setEventForm({ ...eventForm, startTime: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">End Time</label>
+                  <label className="block font-bold text-slate-300 mb-1">End Time</label>
                   <input
                     type="text"
                     placeholder="05:00 PM"
                     value={eventForm.endTime}
                     onChange={(e) => setEventForm({ ...eventForm, endTime: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
               </div>
@@ -1497,7 +1497,7 @@ export default function Dashboard() {
               {/* Venue & Capacity */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">
+                  <label className="block font-bold text-slate-300 mb-1">
                     Venue / Location <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -1506,12 +1506,12 @@ export default function Dashboard() {
                     placeholder="e.g. RGUKT RK Valley, Tech Lab A"
                     value={eventForm.venue}
                     onChange={(e) => setEventForm({ ...eventForm, venue: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">
+                  <label className="block font-bold text-slate-300 mb-1">
                     Maximum Participant Capacity <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -1521,7 +1521,7 @@ export default function Dashboard() {
                     placeholder="e.g. 50"
                     value={eventForm.capacity}
                     onChange={(e) => setEventForm({ ...eventForm, capacity: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
               </div>
@@ -1529,7 +1529,7 @@ export default function Dashboard() {
               {/* Registration Deadline & Tags */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">
+                  <label className="block font-bold text-slate-300 mb-1">
                     Registration Deadline <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -1539,24 +1539,24 @@ export default function Dashboard() {
                     onChange={(e) =>
                       setEventForm({ ...eventForm, registrationDeadline: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Tags (Comma-separated)</label>
+                  <label className="block font-bold text-slate-300 mb-1">Tags (Comma-separated)</label>
                   <input
                     type="text"
                     placeholder="AI, Robotics, Web3, Hackathon"
                     value={eventForm.tags}
                     onChange={(e) => setEventForm({ ...eventForm, tags: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
               </div>
 
               {/* Submit Button - All events are published publicly for everyone */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800/80">
                 <button
                   type="submit"
                   disabled={creatingLoading}
@@ -1580,8 +1580,8 @@ export default function Dashboard() {
           <div className="space-y-6 animate-in fade-in duration-200">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-xl font-bold text-gray-900">Events You Organize</h3>
-                <p className="text-xs text-gray-500">
+                <h3 className="text-xl font-bold text-white">Events You Organize</h3>
+                <p className="text-xs text-slate-400">
                   Manage your events, scan attendee QR tickets, monitor attendance, and export reports.
                 </p>
               </div>
@@ -1601,13 +1601,13 @@ export default function Dashboard() {
             {myEventsLoading ? (
               <div className="py-12 text-center">
                 <div className="w-8 h-8 rounded-full border-2 border-purple-600 border-t-transparent animate-spin mx-auto mb-2" />
-                <p className="text-xs text-gray-500">Loading your events...</p>
+                <p className="text-xs text-slate-400">Loading your events...</p>
               </div>
             ) : myEvents.length === 0 ? (
-              <div className="bg-white p-12 rounded-3xl border border-gray-200 text-center space-y-3">
+              <div className="bg-white p-12 rounded-3xl border border-slate-800 text-center space-y-3">
                 <CalendarDays className="w-12 h-12 text-gray-300 mx-auto" />
-                <h4 className="text-base font-bold text-gray-700">No Events Created Yet</h4>
-                <p className="text-xs text-gray-400 max-w-sm mx-auto">
+                <h4 className="text-base font-bold text-slate-300">No Events Created Yet</h4>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   You haven't created any events yet. Publish an event to start accepting registrations and scanning QR tickets!
                 </p>
                 <button
@@ -1625,7 +1625,7 @@ export default function Dashboard() {
                 {myEvents.map((ev) => (
                   <div
                     key={ev._id}
-                    className="bg-white rounded-2xl border border-gray-200 hover:border-purple-300 p-5 sm:p-6 shadow-sm transition-all"
+                    className="bg-slate-900 rounded-3xl border border-slate-800 hover:border-purple-300 p-5 sm:p-6 shadow-sm transition-all"
                   >
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                       {/* Left: Event Details */}
@@ -1634,10 +1634,10 @@ export default function Dashboard() {
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                               ev.status === "published"
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                                ? "bg-emerald-950/80 text-emerald-300 border border-emerald-800/40 border border-emerald-200"
                                 : ev.status === "draft"
-                                ? "bg-amber-50 text-amber-700 border border-amber-200"
-                                : "bg-rose-50 text-rose-700 border border-rose-200"
+                                ? "bg-amber-950/80 text-amber-300 border border-amber-800/40 border border-amber-200"
+                                : "bg-rose-950/80 text-rose-300 border border-rose-800/40 border border-rose-200"
                             }`}
                           >
                             {ev.status?.toUpperCase()}
@@ -1666,11 +1666,11 @@ export default function Dashboard() {
                             </span>
                           ) : null}
 
-                          <span className="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[10px] font-bold">
+                          <span className="px-2.5 py-0.5 rounded-full bg-purple-950/80 text-purple-300 border border-purple-800/40 text-[10px] font-bold">
                             {ev.visibility === "public" ? "Public" : "Private"}
                           </span>
 
-                          <span className="text-xs text-gray-400 font-medium">
+                          <span className="text-xs text-slate-500 font-medium">
                             {ev.category}
                           </span>
                         </div>
@@ -1706,9 +1706,9 @@ export default function Dashboard() {
                           </div>
                         )}
 
-                        <h4 className="text-lg font-bold text-gray-900">{ev.title}</h4>
+                        <h4 className="text-lg font-bold text-white">{ev.title}</h4>
 
-                        <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500 font-medium">
+                        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 font-medium">
                           <span className="flex items-center gap-1.5">
                             <Calendar className="w-3.5 h-3.5 text-purple-600" />
                             {new Date(ev.date).toLocaleDateString()}
@@ -1724,32 +1724,32 @@ export default function Dashboard() {
                         </div>
 
                         {/* Registration & Attendance Progress Meter */}
-                        <div className="pt-2 flex items-center gap-6 text-xs text-gray-600">
+                        <div className="pt-2 flex items-center gap-6 text-xs text-slate-400">
                           <div>
-                            <span className="font-bold text-gray-900">
+                            <span className="font-bold text-white">
                               {ev.registeredCount || 0}
                             </span>
-                            <span className="text-gray-400"> / {ev.capacity} Registered</span>
+                            <span className="text-slate-500"> / {ev.capacity} Registered</span>
                           </div>
 
                           <div>
                             <span className="font-bold text-emerald-600">
                               {ev.checkedInCount || 0}
                             </span>
-                            <span className="text-gray-400"> Checked In</span>
+                            <span className="text-slate-500"> Checked In</span>
                           </div>
 
                           <div>
                             <span className="font-bold text-purple-700">
                               {ev.attendanceRate || 0}%
                             </span>
-                            <span className="text-gray-400"> Attendance Rate</span>
+                            <span className="text-slate-500"> Attendance Rate</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Right: Management & Scanning Actions */}
-                      <div className="flex flex-wrap items-center lg:flex-col lg:items-end gap-2 pt-4 lg:pt-0 border-t lg:border-t-0 border-gray-100">
+                      <div className="flex flex-wrap items-center lg:flex-col lg:items-end gap-2 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-800/80">
                         {/* Scan QR Button */}
                         <button
                           onClick={() => setScannerEvent(ev)}
@@ -1792,7 +1792,7 @@ export default function Dashboard() {
 
                           <button
                             onClick={() => startEditEvent(ev)}
-                            className="p-2 rounded-lg text-gray-500 hover:text-purple-600 hover:bg-purple-50"
+                            className="p-2 rounded-lg text-slate-400 hover:text-purple-600 hover:bg-purple-50"
                             title="Edit Event"
                           >
                             <Edit className="w-4 h-4" />
@@ -1800,7 +1800,7 @@ export default function Dashboard() {
 
                           <button
                             onClick={() => handleDeleteEvent(ev._id)}
-                            className="p-2 rounded-lg text-gray-500 hover:text-rose-600 hover:bg-rose-50"
+                            className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
                             title="Delete Event"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -1821,8 +1821,8 @@ export default function Dashboard() {
         {activeTab === "profile" && (
           <div className="max-w-2xl mx-auto space-y-6 animate-in fade-in duration-200">
             {/* Personal Information */}
-            <div className="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8 space-y-6">
-              <h3 className="text-xl font-bold text-gray-900 border-b border-gray-100 pb-4">
+            <div className="bg-slate-900 rounded-3xl border border-slate-800 shadow-sm p-6 sm:p-8 space-y-6">
+              <h3 className="text-xl font-bold text-white border-b border-slate-800/80 pb-4">
                 Personal Information
               </h3>
 
@@ -1839,22 +1839,22 @@ export default function Dashboard() {
                     className="w-16 h-16 rounded-full object-cover ring-4 ring-purple-100 shadow-sm"
                   />
                   <div>
-                    <p className="font-bold text-gray-900 text-sm">{user?.name}</p>
-                    <p className="text-xs text-gray-400">{user?.email}</p>
+                    <p className="font-bold text-white text-sm">{user?.name}</p>
+                    <p className="text-xs text-slate-500">{user?.email}</p>
                     <div className="flex items-center gap-2 mt-1.5">
                       {user?.organizerVerificationStatus === "verified" ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800/40 text-[10px] font-bold border border-emerald-200">
                           <BadgeCheck className="w-3.5 h-3.5 text-emerald-600" />
                           <span>Verified Organizer</span>
                         </span>
                       ) : user?.organizerVerificationStatus === "pending" ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold border border-amber-200">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-800/40 text-[10px] font-bold border border-amber-200">
                           <Clock className="w-3 h-3 text-amber-600" />
                           <span>Verification Under Review</span>
                         </span>
                       ) : (
                         <div className="flex items-center gap-2">
-                          <span className="inline-block px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-[10px] font-medium">
+                          <span className="inline-block px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] font-medium">
                             Unverified Organizer
                           </span>
                           <button
@@ -1871,37 +1871,37 @@ export default function Dashboard() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Full Name</label>
+                  <label className="block font-bold text-slate-300 mb-1">Full Name</label>
                   <input
                     type="text"
                     required
                     value={profileName}
                     onChange={(e) => setProfileName(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Email Address</label>
+                  <label className="block font-bold text-slate-300 mb-1">Email Address</label>
                   <input
                     type="email"
                     disabled
                     value={user?.email || ""}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-500 cursor-not-allowed"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/60 text-slate-400 cursor-not-allowed"
                   />
-                  <p className="text-[10px] text-gray-400 mt-1">
+                  <p className="text-[10px] text-slate-500 mt-1">
                     Email address is tied to your account identity.
                   </p>
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Profile Picture URL</label>
+                  <label className="block font-bold text-slate-300 mb-1">Profile Picture URL</label>
                   <input
                     type="url"
                     placeholder="https://..."
                     value={profileImage}
                     onChange={(e) => setProfileImage(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
@@ -1918,42 +1918,42 @@ export default function Dashboard() {
             </div>
 
             {/* Change Password Card */}
-            <div className="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8 space-y-6">
-              <h3 className="text-xl font-bold text-gray-900 border-b border-gray-100 pb-4">
+            <div className="bg-slate-900 rounded-3xl border border-slate-800 shadow-sm p-6 sm:p-8 space-y-6">
+              <h3 className="text-xl font-bold text-white border-b border-slate-800/80 pb-4">
                 Update Password
               </h3>
 
               <form onSubmit={handleChangePassword} className="space-y-4 text-xs sm:text-sm">
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Current Password</label>
+                  <label className="block font-bold text-slate-300 mb-1">Current Password</label>
                   <input
                     type="password"
                     required
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">New Password</label>
+                  <label className="block font-bold text-slate-300 mb-1">New Password</label>
                   <input
                     type="password"
                     required
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Confirm New Password</label>
+                  <label className="block font-bold text-slate-300 mb-1">Confirm New Password</label>
                   <input
                     type="password"
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 

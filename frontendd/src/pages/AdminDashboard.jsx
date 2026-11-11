@@ -348,89 +348,99 @@ export default function AdminDashboard() {
       />
 
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-xl shadow-black/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center shadow-md">
-              <ShieldAlert className="w-5 h-5 text-white" />
-            </div>
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-900/50 border border-purple-400/30 group-hover:scale-105 transition-transform">
+                <ShieldAlert className="w-5 h-5 text-white" />
+              </div>
+            </Link>
             <div>
-              <span className="text-base font-extrabold tracking-tight text-white block">
-                EventHub Moderation Center
-              </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-purple-400 block -mt-0.5">
-                Admin Console
+              <div className="flex items-center gap-2">
+                <span className="text-sm sm:text-base font-extrabold tracking-tight text-white block">
+                  EventHub Moderation Center
+                </span>
+                <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-purple-950/80 border border-purple-500/40 text-[10px] font-bold text-purple-300 uppercase tracking-wider">
+                  Admin Console
+                </span>
+              </div>
+              <span className="text-[11px] text-slate-400 block">
+                Logged in as <strong className="text-slate-200">{user?.name || 'Administrator'}</strong> ({user?.email})
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <button
               onClick={loadAllData}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              className="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all text-xs font-semibold flex items-center gap-1.5 cursor-pointer border border-slate-700/80"
               title="Refresh Data"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
+              <RefreshCw className="w-3.5 h-3.5 text-purple-400" />
               <span className="hidden sm:inline">Refresh</span>
             </button>
 
             <Link
               to="/dashboard"
-              className="text-xs px-3 py-1.5 rounded-xl border border-slate-700 hover:border-purple-500 text-slate-300 hover:text-white transition-all font-semibold"
+              className="text-xs px-3 py-1.5 rounded-xl border border-slate-700 hover:border-purple-500 bg-slate-800/60 text-slate-300 hover:text-white transition-all font-semibold flex items-center gap-1"
             >
-              User Hub
+              <span>User Hub</span>
+              <ExternalLink className="w-3 h-3 text-slate-400" />
             </Link>
 
             <button
               onClick={() => logout(navigate)}
-              className="text-xs px-3 py-1.5 rounded-xl bg-red-950/50 border border-red-900/50 text-red-300 hover:bg-red-900/80 transition-all font-semibold flex items-center gap-1 cursor-pointer"
+              className="text-xs px-3 py-1.5 rounded-xl bg-rose-950/60 border border-rose-900/60 text-rose-300 hover:bg-rose-900/80 transition-all font-semibold flex items-center gap-1 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
-              <span>Log out</span>
+              <span className="hidden sm:inline">Log out</span>
             </button>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto py-2 scrollbar-none border-t border-slate-800/60">
-          {[
-            { id: 'overview', label: 'Overview', icon: BarChart3 },
-            {
-              id: 'pending',
-              label: `Pending Approvals (${pendingEvents.length})`,
-              icon: Clock,
-              badge: pendingEvents.length,
-            },
-            { id: 'approved', label: 'Approved Events', icon: CheckCircle2 },
-            { id: 'rejected', label: 'Rejected Events', icon: XCircle },
-            { id: 'users', label: 'User Management', icon: Users },
-            {
-              id: 'reports',
-              label: `Reported Events (${reportsList.filter((r) => r.status === 'pending').length})`,
-              icon: Flag,
-              badge: reportsList.filter((r) => r.status === 'pending').length,
-            },
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
-                  active
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-900/30'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/80'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{tab.label}</span>
-                {tab.badge > 0 && !active && (
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                )}
-              </button>
-            );
-          })}
+        <div className="border-t border-slate-800/80 bg-slate-950/40">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto py-2.5 scrollbar-none">
+            {[
+              { id: 'overview', label: 'Overview', icon: BarChart3 },
+              {
+                id: 'pending',
+                label: `Pending Approvals (${pendingEvents.length})`,
+                icon: Clock,
+                badge: pendingEvents.length,
+              },
+              { id: 'approved', label: 'Approved Events', icon: CheckCircle2 },
+              { id: 'rejected', label: 'Rejected Events', icon: XCircle },
+              { id: 'users', label: 'User Management', icon: Users },
+              {
+                id: 'reports',
+                label: `Reported Events (${reportsList.filter((r) => r.status === 'pending').length})`,
+                icon: Flag,
+                badge: reportsList.filter((r) => r.status === 'pending').length,
+              },
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                    active
+                      ? 'bg-purple-600 text-white shadow-md shadow-purple-900/40'
+                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 border border-transparent'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{tab.label}</span>
+                  {tab.badge > 0 && !active && (
+                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </header>
 

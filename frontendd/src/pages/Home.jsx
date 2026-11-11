@@ -23,58 +23,58 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-slate-950 text-slate-100">
       <SEO
-        title="EventHub – MERN Event Management System with QR Code Registration"
+        title="EventHub – MERN Event Management & Moderation System"
         description="Discover, register, and organize events with secure cryptographic QR code ticketing and live attendance tracking."
         url="/"
       />
 
-      {/* Hero Section matching Screenshot 1 */}
+      {/* Hero Section */}
       <LandingHero />
 
       {/* How It Works Section */}
-      <section className="py-20 bg-gradient-to-b from-gray-50/50 via-white to-gray-50/50 border-t border-b border-gray-100">
+      <section className="py-20 bg-slate-900/50 border-t border-b border-slate-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-purple-300 bg-purple-950/80 px-3 py-1 rounded-full border border-purple-500/30">
               Simple 3-Step Process
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               How EventHub Works
             </h2>
-            <p className="text-gray-500 text-sm leading-relaxed">
+            <p className="text-slate-400 text-sm leading-relaxed">
               From finding amazing events to effortless check-in with your unique QR ticket.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="relative p-8 rounded-3xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all text-center space-y-4 group">
-              <div className="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xl mx-auto group-hover:scale-110 transition-transform">
+            <div className="relative p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl hover:border-purple-500/50 transition-all text-center space-y-4 group">
+              <div className="w-14 h-14 rounded-2xl bg-purple-950 border border-purple-500/40 text-purple-300 flex items-center justify-center font-bold text-xl mx-auto group-hover:scale-110 transition-transform">
                 1
               </div>
-              <h3 className="text-lg font-bold text-gray-900">Discover or Create</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">
+              <h3 className="text-lg font-bold text-white">Discover or Create</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
                 Explore a rich catalog of tech workshops, cultural fests, and hackathons—or publish your own event in minutes with customizable capacities.
               </p>
             </div>
 
-            <div className="relative p-8 rounded-3xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all text-center space-y-4 group">
-              <div className="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xl mx-auto group-hover:scale-110 transition-transform">
+            <div className="relative p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl hover:border-indigo-500/50 transition-all text-center space-y-4 group">
+              <div className="w-14 h-14 rounded-2xl bg-indigo-950 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-bold text-xl mx-auto group-hover:scale-110 transition-transform">
                 2
               </div>
-              <h3 className="text-lg font-bold text-gray-900">Instant QR Registration</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">
+              <h3 className="text-lg font-bold text-white">Instant QR Registration</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
                 Register with a single click. EventHub generates a cryptographically secured unique QR ticket token with sha256 protection.
               </p>
             </div>
 
-            <div className="relative p-8 rounded-3xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all text-center space-y-4 group">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xl mx-auto group-hover:scale-110 transition-transform">
+            <div className="relative p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl hover:border-emerald-500/50 transition-all text-center space-y-4 group">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-950 border border-emerald-500/40 text-emerald-300 flex items-center justify-center font-bold text-xl mx-auto group-hover:scale-110 transition-transform">
                 3
               </div>
-              <h3 className="text-lg font-bold text-gray-900">Scan &amp; Check-In</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">
+              <h3 className="text-lg font-bold text-white">Scan &amp; Check-In</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
                 Organizers scan tickets using any smartphone or webcam. Real-time verification prevents duplicate entries and computes live attendance analytics.
               </p>
             </div>
@@ -83,77 +83,57 @@ export default function Home() {
       </section>
 
       {/* Features Grid */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Built for Organizers &amp; Participants
             </h2>
-            <p className="text-gray-500 text-sm leading-relaxed">
+            <p className="text-slate-400 text-sm leading-relaxed">
               Every registered user has full power to host events, manage tickets, and track attendance.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 rounded-2xl bg-gray-50/80 border border-gray-100 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+            <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3 hover:border-purple-500/40 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-purple-950 border border-purple-500/30 text-purple-400 flex items-center justify-center">
                 <Compass className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-sm text-gray-900">Smart Discovery</h4>
-              <p className="text-xs text-gray-500">
-                Filter by category, upcoming dates, and location to find exactly what interests you.
+              <h4 className="font-bold text-sm text-white">Curated Discovery</h4>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Search and filter through approved campus events by date, category, and venue.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-gray-50/80 border border-gray-100 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+            <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3 hover:border-indigo-500/40 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-indigo-950 border border-indigo-500/30 text-indigo-400 flex items-center justify-center">
                 <QrCode className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-sm text-gray-900">Cryptographic Tickets</h4>
-              <p className="text-xs text-gray-500">
-                Tamper-proof 32-byte tokens hashed with SHA-256 in MongoDB for maximum security.
+              <h4 className="font-bold text-sm text-white">QR Code Tickets</h4>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Download high-res PNG tickets with embedded QR verification tokens anytime.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-gray-50/80 border border-gray-100 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3 hover:border-emerald-500/40 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-emerald-950 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-sm text-gray-900">Race-Condition Safe</h4>
-              <p className="text-xs text-gray-500">
-                Atomic MongoDB check-ins eliminate double entries, even with parallel door scanners.
+              <h4 className="font-bold text-sm text-white">Fraud Prevention</h4>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Admin moderation approval workflow protects community members from fake listings.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-gray-50/80 border border-gray-100 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3 hover:border-pink-500/40 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-pink-950 border border-pink-500/30 text-pink-400 flex items-center justify-center">
                 <BarChart3 className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-sm text-gray-900">Live Attendance Reports</h4>
-              <p className="text-xs text-gray-500">
-                Monitor turn-out percentages, checked-in timestamps, and download one-click CSV reports.
+              <h4 className="font-bold text-sm text-white">Live Attendance</h4>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                In-app camera scanner verifies tickets instantly with duplicate entry protection.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Call To Action Banner */}
-      <section className="py-16 bg-gradient-to-r from-purple-800 via-indigo-700 to-purple-900 text-white text-center">
-        <div className="max-w-4xl mx-auto px-4 space-y-6">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Ready to experience seamless event management?
-          </h2>
-          <p className="text-purple-100 text-sm max-w-xl mx-auto">
-            Join EventHub today to register for exciting campus events or organize your own community workshop.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <Link
-              to="/signup"
-              className="px-8 py-3.5 rounded-full bg-white text-purple-900 font-bold text-sm hover:bg-purple-50 transition-all hover:scale-105 shadow-lg"
-            >
-              Get Started Now
-            </Link>
           </div>
         </div>
       </section>

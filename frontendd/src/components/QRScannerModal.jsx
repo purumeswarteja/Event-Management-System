@@ -219,10 +219,10 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col my-auto max-h-[92vh]"
+        className="relative w-full max-w-xl bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-800 text-slate-100 flex flex-col my-auto max-h-[92vh]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-purple-900 text-white">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950 text-white">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-purple-800 flex items-center justify-center text-purple-200">
               <Camera className="w-5 h-5" />
@@ -251,13 +251,13 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
         </div>
 
         {/* Tab switchers */}
-        <div className="flex border-b border-gray-100 bg-gray-50 text-xs font-semibold">
+        <div className="flex border-b border-slate-800 bg-slate-950/60 text-xs font-semibold">
           <button
             onClick={() => setActiveTab("camera")}
             className={`flex-1 py-3 text-center border-b-2 transition-all ${
               activeTab === "camera"
                 ? "border-purple-600 text-purple-700 bg-white"
-                : "border-transparent text-gray-500 hover:text-gray-700"
+                : "border-transparent text-slate-400 hover:text-slate-300"
             }`}
           >
             Camera Scanner
@@ -267,7 +267,7 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
             className={`flex-1 py-3 text-center border-b-2 transition-all ${
               activeTab === "manual"
                 ? "border-purple-600 text-purple-700 bg-white"
-                : "border-transparent text-gray-500 hover:text-gray-700"
+                : "border-transparent text-slate-400 hover:text-slate-300"
             }`}
           >
             Manual Token Entry
@@ -294,7 +294,7 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
                   >
                     Start / Restart Camera
                   </button>
-                  <p className="text-[11px] text-gray-500 mt-1">
+                  <p className="text-[11px] text-slate-400 mt-1">
                     Allow camera access or switch to Manual Token Entry tab.
                   </p>
                 </div>
@@ -303,7 +303,7 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
           ) : (
             <form onSubmit={handleManualSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Ticket Token or Scanned JSON:
                 </label>
                 <textarea
@@ -311,7 +311,7 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
                   value={manualToken}
                   onChange={(e) => setManualToken(e.target.value)}
                   placeholder="Paste raw ticket token or JSON payload here..."
-                  className="w-full p-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 font-mono"
+                  className="w-full p-3 rounded-xl border border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 font-mono"
                 />
               </div>
               <button
@@ -378,8 +378,8 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
 
           {/* Session Scan Log */}
           {sessionScans.length > 0 && (
-            <div className="space-y-2 pt-2 border-t border-gray-100">
-              <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
+            <div className="space-y-2 pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
                 <span>Recent Scans ({sessionScans.length})</span>
                 <span className="text-emerald-600 font-bold">
                   {sessionScans.filter((s) => s.type === "valid").length} Approved
@@ -390,9 +390,9 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
                 {sessionScans.map((scan, sIdx) => (
                   <div
                     key={sIdx}
-                    className="flex items-center justify-between p-2 rounded-xl bg-gray-50 text-xs border border-gray-100"
+                    className="flex items-center justify-between p-2 rounded-xl bg-slate-950/60 text-xs border border-slate-800"
                   >
-                    <span className="font-semibold text-gray-800 truncate max-w-[200px]">
+                    <span className="font-semibold text-slate-200 truncate max-w-[200px]">
                       {scan.attendee?.name || "Unrecognized Ticket"}
                     </span>
                     <span
@@ -418,10 +418,10 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-gray-50 border-t border-gray-100 flex justify-end">
+        <div className="p-4 bg-slate-950/60 border-t border-slate-800 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-semibold transition-colors"
+            className="px-5 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 text-slate-300 text-xs font-semibold transition-colors"
           >
             Done Scanning
           </button>

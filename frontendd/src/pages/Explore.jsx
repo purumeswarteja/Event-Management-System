@@ -177,12 +177,12 @@ export default function Explore() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 pt-24 pb-16">
+    <div className="min-h-screen bg-slate-950 text-slate-100 pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Banner matching Reference Image 2 */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-purple-700 via-indigo-600 to-purple-800 p-6 sm:p-8 text-white shadow-lg">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 p-6 sm:p-8 text-white shadow-xl border border-purple-500/20">
           <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-white/10 to-transparent pointer-events-none" />
-          <div className="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-white/10 blur-xl pointer-events-none" />
+          <div className="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-purple-500/10 blur-xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
@@ -190,38 +190,38 @@ export default function Explore() {
                 Discover Amazing Events!
                 <span className="text-yellow-300">⚡</span>
               </h2>
-              <p className="text-purple-100 text-sm sm:text-base max-w-xl font-medium">
+              <p className="text-purple-200 text-sm sm:text-base max-w-xl font-medium">
                 Expand your knowledge and connect with fellow students
               </p>
 
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-xs font-semibold text-white transition-colors">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm text-xs font-semibold text-white transition-colors border border-white/10">
                   5 New Events This Week
                 </span>
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-xs font-semibold text-white transition-colors">
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm text-xs font-semibold text-white transition-colors border border-white/10">
                   ⚡ Trending Now
                 </span>
               </div>
             </div>
 
-            <div className="hidden md:flex items-center justify-center w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 shadow-inner flex-shrink-0">
+            <div className="hidden md:flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 shadow-inner flex-shrink-0">
               <Zap className="w-8 h-8 text-yellow-300 fill-yellow-300" />
             </div>
           </div>
         </div>
 
         {/* Search & Category Filter Bar */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+        <div className="bg-slate-900 p-4 sm:p-5 rounded-3xl border border-slate-800 shadow-xl space-y-4">
           <div className="flex flex-col sm:flex-row gap-3 items-center">
             <div className="relative flex-1 w-full">
-              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search events by title, description, or keywords..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && fetchEvents()}
-                className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"
               />
             </div>
 
@@ -233,7 +233,7 @@ export default function Explore() {
                   setDateFilter(newDate);
                   fetchEvents({ dateFilter: newDate });
                 }}
-                className="px-3 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white cursor-pointer"
+                className="px-3 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-purple-500 cursor-pointer"
               >
                 <option value="all">📅 All Dates</option>
                 <option value="today">Today</option>
@@ -247,12 +247,12 @@ export default function Explore() {
                 value={locationFilter}
                 onChange={(e) => setLocationFilter(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && fetchEvents()}
-                className="px-3 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-40"
+                className="px-3 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-purple-500 w-full sm:w-40"
               />
 
               <button
                 onClick={() => fetchEvents()}
-                className="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-semibold text-xs shadow-sm transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs shadow-md transition-all cursor-pointer"
               >
                 Filter
               </button>
@@ -269,10 +269,10 @@ export default function Explore() {
                     setCategoryFilter(cat);
                     fetchEvents({ category: cat });
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                     categoryFilter === cat
-                      ? "bg-purple-100 text-purple-800 border border-purple-300"
-                      : "bg-gray-100 text-gray-600 hover:bg-gray-200/80"
+                      ? "bg-purple-600 text-white shadow-md shadow-purple-900/40"
+                      : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/50"
                   }`}
                 >
                   {cat}
@@ -283,28 +283,28 @@ export default function Explore() {
         </div>
 
         {/* Featured Events Heading */}
-        <div className="flex items-center gap-2 text-gray-900 pt-2">
-          <Calendar className="w-5 h-5 text-purple-600" />
+        <div className="flex items-center gap-2 text-white pt-2">
+          <Calendar className="w-5 h-5 text-purple-400" />
           <h3 className="text-xl font-bold tracking-tight">Featured Events</h3>
         </div>
 
-        {/* Event Cards List matching Image 2 */}
+        {/* Event Cards List */}
         {loading ? (
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-44 rounded-2xl bg-white border border-gray-200 animate-pulse p-6"
+                className="h-44 rounded-3xl bg-slate-900 border border-slate-800 animate-pulse p-6"
               />
             ))}
           </div>
         ) : events.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center space-y-3">
-            <p className="text-gray-500 font-medium">No published events found.</p>
+          <div className="bg-slate-900 rounded-3xl border border-slate-800 p-12 text-center space-y-3">
+            <p className="text-slate-400 font-medium">No published events found.</p>
             {user && (
               <Link
                 to="/create-event"
-                className="inline-block px-4 py-2 rounded-xl bg-purple-700 text-white text-xs font-semibold"
+                className="inline-block px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-semibold shadow-md"
               >
                 Create an Event
               </Link>
@@ -323,55 +323,55 @@ export default function Explore() {
                 <div
                   key={ev._id}
                   onClick={() => setSelectedEvent(ev)}
-                  className="group bg-white border border-gray-200 hover:border-purple-300 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-all cursor-pointer"
+                  className="group bg-slate-900 border border-slate-800 hover:border-purple-500/50 rounded-3xl p-5 sm:p-6 shadow-xl transition-all cursor-pointer"
                 >
                   <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                     {/* Left: Avatar + Details */}
                     <div className="flex items-start gap-4 flex-1">
                       {/* Circle Initials Avatar */}
                       <div
-                        className={`w-12 h-12 rounded-full bg-gradient-to-tr ${gradient} flex items-center justify-center text-white font-bold text-sm shadow-sm flex-shrink-0 mt-0.5`}
+                        className={`w-12 h-12 rounded-2xl bg-gradient-to-tr ${gradient} flex items-center justify-center text-white font-bold text-sm shadow-md flex-shrink-0 mt-0.5`}
                       >
                         {getInitials(ev.title)}
                       </div>
 
                       <div className="space-y-2 flex-1">
                         <div>
-                          <h4 className="text-lg font-bold text-gray-900 group-hover:text-purple-700 transition-colors">
+                          <h4 className="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
                             {ev.title}
                           </h4>
-                          <p className="text-sm text-gray-500 line-clamp-2 mt-0.5 font-normal">
+                          <p className="text-sm text-slate-400 line-clamp-2 mt-0.5 font-normal">
                             {ev.description}
                           </p>
                         </div>
 
                         {/* Details Row: Date, Time, Venue */}
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-500 font-medium pt-1">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400 font-medium pt-1">
                           <span className="flex items-center gap-1.5">
-                            <Calendar className="w-3.5 h-3.5 text-gray-400" />
+                            <Calendar className="w-3.5 h-3.5 text-slate-500" />
                             {dateStr}
                           </span>
                           <span className="flex items-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5 text-gray-400" />
+                            <Clock className="w-3.5 h-3.5 text-slate-500" />
                             {ev.startTime || "10:00 AM"} - {ev.endTime || "04:00 PM"}
                           </span>
                           <span className="flex items-center gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-gray-400" />
+                            <MapPin className="w-3.5 h-3.5 text-slate-500" />
                             {ev.venue}
                           </span>
                         </div>
 
                         {/* Badges Row: Category, Level, Rating, Tags */}
                         <div className="flex flex-wrap items-center gap-2 pt-1.5">
-                          <span className="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-semibold border border-blue-100">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-blue-950/80 text-blue-300 text-[11px] font-semibold border border-blue-800/50">
                             {ev.category || "Technology"}
                           </span>
 
-                          <span className="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-semibold border border-amber-100">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-amber-950/80 text-amber-300 text-[11px] font-semibold border border-amber-800/50">
                             Intermediate
                           </span>
 
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold text-amber-600 bg-amber-50/50">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold text-amber-400 bg-amber-950/40 border border-amber-900/40">
                             <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                             {ev.rating || 4.8}
                           </span>
@@ -382,7 +382,7 @@ export default function Explore() {
                           ).map((tag, tIdx) => (
                             <span
                               key={tIdx}
-                              className="px-2 py-0.5 rounded-md bg-orange-50 text-orange-600 text-[11px] font-medium border border-orange-100/70"
+                              className="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-medium border border-slate-700/60"
                             >
                               {tag}
                             </span>
@@ -392,37 +392,37 @@ export default function Explore() {
                     </div>
 
                     {/* Right Side: Capacity, Countdown, Organizer, Action Button */}
-                    <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between w-full lg:w-auto gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-gray-100 flex-shrink-0">
-                      <div className="flex items-center gap-4 text-xs font-semibold text-gray-600">
+                    <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between w-full lg:w-auto gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-800 flex-shrink-0">
+                      <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
                         <span className="flex items-center gap-1">
-                          <Users className="w-3.5 h-3.5 text-gray-400" />
+                          <Users className="w-3.5 h-3.5 text-slate-500" />
                           {ev.registeredCount || 0}/{ev.capacity || 100}
                         </span>
 
-                        <span className="flex items-center gap-1 text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full font-mono text-[11px]">
-                          <Clock className="w-3 h-3 text-purple-600" />
+                        <span className="flex items-center gap-1 text-purple-300 bg-purple-950/80 border border-purple-800/50 px-2.5 py-0.5 rounded-full font-mono text-[11px]">
+                          <Clock className="w-3 h-3 text-purple-400" />
                           {formatCountdown(ev.date)}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="text-xs text-gray-400 hidden sm:inline">
+                        <span className="text-xs text-slate-500 hidden sm:inline">
                           by{" "}
-                          <span className="font-medium text-gray-600">
-                            {ev.organizerId?.name || "Dr. Sarah Johnson"}
+                          <span className="font-medium text-slate-300">
+                            {ev.organizerId?.name || "Organizer"}
                           </span>
                         </span>
 
                         {isRegistered ? (
-                          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-950/80 text-emerald-300 text-xs font-bold border border-emerald-800/60">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                             <span>Registered</span>
                           </span>
                         ) : (
                           <button
                             onClick={(e) => handleRegister(ev, e)}
                             disabled={registeringId === ev._id || ev.isSoldOut}
-                            className="px-5 py-2 rounded-lg bg-gradient-to-r from-purple-700 to-indigo-600 hover:from-purple-800 hover:to-indigo-700 text-white text-xs font-semibold shadow-sm hover:shadow-purple-500/25 transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
+                            className="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-md shadow-purple-900/40 transition-all hover:scale-105 active:scale-95 disabled:opacity-50 cursor-pointer"
                           >
                             {registeringId === ev._id
                               ? "Registering..."

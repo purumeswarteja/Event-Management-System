@@ -66,8 +66,8 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background relative overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8882_1px,transparent_1px),linear-gradient(to_bottom,#8882_1px,transparent_1px)] bg-[size:16px_16px] opacity-15 pointer-events-none"></div>
+    <div className="min-h-screen flex flex-col bg-slate-950 text-white relative overflow-hidden">
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8882_1px,transparent_1px),linear-gradient(to_bottom,#8882_1px,transparent_1px)] bg-[size:16px_16px] opacity-10 pointer-events-none"></div>
 
       {toast && (
         <div
@@ -103,19 +103,12 @@ export default function ForgotPassword() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="w-full max-w-md z-10"
         >
-          <div
-            className="bg-[#0a0a0a] border border-gray-800/50 rounded-2xl p-8 md:p-10 shadow-2xl relative overflow-hidden backdrop-blur-sm"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
-            }}
-          >
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10 shadow-2xl relative overflow-hidden backdrop-blur-sm">
             <div className="text-center mb-8 relative z-10">
               <h1 className="text-3xl font-bold text-white tracking-tight">
                 Forgot Password
               </h1>
-              <p className="text-gray-400 text-sm mt-2">
+              <p className="text-slate-400 text-sm mt-2">
                 Enter your email and we will send a reset link.
               </p>
             </div>
@@ -123,10 +116,10 @@ export default function ForgotPassword() {
             <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
               <div className="space-y-2 group">
                 <label
-                  className="text-xs font-medium text-gray-400 group-focus-within:text-[#e63946] transition-colors uppercase tracking-wider"
+                  className="text-xs font-medium text-slate-300 uppercase tracking-wider"
                   htmlFor="email"
                 >
-                  Email
+                  Email Address
                 </label>
                 <input
                   id="email"
@@ -136,8 +129,8 @@ export default function ForgotPassword() {
                   onBlur={(event) =>
                     setError(validateEmail(event.target.value))
                   }
-                  className={`w-full bg-zinc-900/50 border rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#e63946] focus:border-transparent transition-all duration-300 text-base ${
-                    error ? "border-red-500" : "border-gray-700"
+                  className={`w-full bg-slate-950 border rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-all text-sm ${
+                    error ? "border-red-500" : "border-slate-800"
                   }`}
                   placeholder="name@example.com"
                 />
@@ -147,7 +140,7 @@ export default function ForgotPassword() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full mt-6 py-3.5 px-4 bg-gradient-to-r from-[#e63946] to-[#d62839] hover:from-[#d62839] hover:to-[#c1121f] text-white font-semibold rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-red-600/20 hover:shadow-red-600/30 transform hover:-translate-y-0.5"
+                className="w-full mt-6 py-3.5 px-4 bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-purple-900/30 cursor-pointer"
               >
                 {isSubmitting ? (
                   <div className="flex items-center justify-center space-x-2">
@@ -155,16 +148,16 @@ export default function ForgotPassword() {
                     <span>Sending Reset Link...</span>
                   </div>
                 ) : (
-                  "Change Password"
+                  "Send Reset Link"
                 )}
               </button>
             </form>
 
             <div className="mt-8 text-center text-sm relative z-10">
-              <span className="text-gray-500">Remember your password? </span>
+              <span className="text-slate-500">Remember your password? </span>
               <Link
                 to="/login"
-                className="font-semibold text-[#e63946] hover:text-[#ff4d5a] transition-colors"
+                className="font-semibold text-purple-400 hover:text-purple-300 transition-colors"
               >
                 Back to Login
               </Link>
