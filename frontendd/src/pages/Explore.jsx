@@ -5,7 +5,6 @@ import {
   Clock,
   MapPin,
   Users,
-  Star,
   Zap,
   Search,
   Filter,
@@ -361,7 +360,7 @@ export default function Explore() {
                           </span>
                         </div>
 
-                        {/* Badges Row: Category, Level, Rating, Tags */}
+                        {/* Badges Row: Category, Level, Tags */}
                         <div className="flex flex-wrap items-center gap-2 pt-1.5">
                           <span className="px-2.5 py-0.5 rounded-lg bg-blue-950/80 text-blue-300 text-[11px] font-semibold border border-blue-800/50">
                             {ev.category || "Technology"}
@@ -369,11 +368,6 @@ export default function Explore() {
 
                           <span className="px-2.5 py-0.5 rounded-lg bg-amber-950/80 text-amber-300 text-[11px] font-semibold border border-amber-800/50">
                             Intermediate
-                          </span>
-
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold text-amber-400 bg-amber-950/40 border border-amber-900/40">
-                            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                            {ev.rating || 4.8}
                           </span>
 
                           {(ev.tags && ev.tags.length > 0

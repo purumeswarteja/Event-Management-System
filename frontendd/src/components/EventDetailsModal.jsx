@@ -9,7 +9,6 @@ import {
   Share2,
   AlertCircle,
   Tag,
-  Star,
   Flag,
   BadgeCheck,
   ShieldAlert,

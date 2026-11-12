@@ -32,7 +32,6 @@ import {
   Lock,
   Globe,
   Zap,
-  Star,
   Camera,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -1006,19 +1005,14 @@ export default function Dashboard() {
                               </span>
                             </div>
 
-                            {/* Badges Row: Category, Level, Rating, Tags */}
+                            {/* Badges Row: Category, Level, Tags */}
                             <div className="flex flex-wrap items-center gap-2 pt-1.5">
-                              <span className="px-2.5 py-0.5 rounded-md bg-blue-950/80 text-blue-300 border border-blue-800/40 text-[11px] font-semibold border border-blue-100">
+                              <span className="px-2.5 py-0.5 rounded-md bg-blue-950/80 text-blue-300 border border-blue-800/40 text-[11px] font-semibold">
                                 {ev.category || "Technology"}
                               </span>
 
-                              <span className="px-2.5 py-0.5 rounded-md bg-amber-950/80 text-amber-300 border border-amber-800/40 text-[11px] font-semibold border border-amber-100">
+                              <span className="px-2.5 py-0.5 rounded-md bg-amber-950/80 text-amber-300 border border-amber-800/40 text-[11px] font-semibold">
                                 Intermediate
-                              </span>
-
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold text-amber-600 bg-amber-50/50">
-                                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                                {ev.rating || 4.8}
                               </span>
 
                               {(ev.tags && ev.tags.length > 0

@@ -146,7 +146,10 @@ export const createEvent = async (req, res) => {
       });
     }
 
-    // New events are always pending admin approval
+    // If created by an admin, auto-approve immediately without requiring separate moderation
+    const isAdmin = req.user.role === 'admin';
+    const approvalStatus = isAdmin ? 'approved' : 'pending';
+
     const event = await Event.create({
       title: title.trim(),
       description,
@@ -160,8 +163,10 @@ export const createEvent = async (req, res) => {
       registrationDeadline: new Date(registrationDeadline),
       visibility: visibility === 'private' ? 'private' : 'public',
       status: status === 'draft' ? 'draft' : 'published',
-      approvalStatus: 'pending',
+      approvalStatus,
       lastSubmittedAt: new Date(),
+      reviewedBy: isAdmin ? req.user.id : null,
+      reviewedAt: isAdmin ? new Date() : null,
       organizerId: req.user.id,
       tags: Array.isArray(tags) ? tags : typeof tags === 'string' ? tags.split(',').map(t => t.trim()).filter(Boolean) : [],
     });
@@ -169,7 +174,9 @@ export const createEvent = async (req, res) => {
     const populated = await Event.findById(event._id).populate('organizerId', 'name email profileImage organizerVerificationStatus isEmailVerified isPhoneVerified');
 
     return res.status(201).json({
-      message: 'Event submitted successfully for admin approval! It will appear publicly once approved.',
+      message: isAdmin
+        ? 'Event created and published directly by administrator!'
+        : 'Event submitted successfully for admin approval! It will appear publicly once approved.',
       event: populated,
     });
   } catch (error) {
@@ -279,13 +286,14 @@ export const updateEvent = async (req, res) => {
       }
     });
 
-    // Rule: If an organizer modifies important details after approval, require another admin review
-    if (event.approvalStatus === 'approved' && criticalFieldModified) {
+    // Rule: If an organizer modifies important details after approval, require another admin review (admins bypass this)
+    const isAdmin = req.user.role === 'admin';
+    if (!isAdmin && event.approvalStatus === 'approved' && criticalFieldModified) {
       event.approvalStatus = 'pending';
       event.lastSubmittedAt = new Date();
       event.reviewedBy = null;
       event.reviewedAt = null;
-    } else if (event.approvalStatus === 'changes_requested') {
+    } else if (!isAdmin && event.approvalStatus === 'changes_requested') {
       // If organizer updates event where changes were requested, put back to pending
       event.approvalStatus = 'pending';
       event.lastSubmittedAt = new Date();
