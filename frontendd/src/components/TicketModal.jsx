@@ -124,17 +124,17 @@ export default function TicketModal({ ticket, isOpen, onClose }) {
           </div>
 
           {/* Participant & Event Details in 2x2 grid */}
-          <div className="bg-white rounded-xl p-3 border border-purple-100 text-xs shadow-inner grid grid-cols-2 gap-2 text-left">
+          <div className="bg-slate-900 rounded-xl p-3 border border-slate-800 text-xs shadow-inner grid grid-cols-2 gap-2 text-left">
             <div>
-              <p className="text-[10px] text-gray-400 font-medium">Participant</p>
+              <p className="text-[10px] text-slate-400 font-medium">Participant</p>
               <p className="font-bold text-white truncate">
                 {participant.name || "Attendee"}
               </p>
             </div>
 
             <div>
-              <p className="text-[10px] text-gray-400 font-medium">Date</p>
-              <p className="font-semibold text-gray-800">
+              <p className="text-[10px] text-slate-400 font-medium">Date</p>
+              <p className="font-semibold text-slate-200">
                 {event.date
                   ? new Date(event.date).toLocaleDateString("en-US", {
                       month: "short",
@@ -145,15 +145,15 @@ export default function TicketModal({ ticket, isOpen, onClose }) {
             </div>
 
             <div>
-              <p className="text-[10px] text-gray-400 font-medium">Time</p>
-              <p className="font-semibold text-gray-800 truncate">
+              <p className="text-[10px] text-slate-400 font-medium">Time</p>
+              <p className="font-semibold text-slate-200 truncate">
                 {event.startTime || "10:00 AM"}
               </p>
             </div>
 
             <div>
-              <p className="text-[10px] text-gray-400 font-medium">Location</p>
-              <p className="font-semibold text-gray-800 truncate">
+              <p className="text-[10px] text-slate-400 font-medium">Location</p>
+              <p className="font-semibold text-slate-200 truncate">
                 {event.venue || "Campus"}
               </p>
             </div>

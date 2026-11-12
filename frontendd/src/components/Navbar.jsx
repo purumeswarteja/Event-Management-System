@@ -27,11 +27,6 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // If on Admin routes, AdminDashboard / AdminLogin have their own dedicated aligned navbar
-  if (location.pathname.startsWith("/admin")) {
-    return null;
-  }
-
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -39,6 +34,11 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // If on Admin routes, AdminDashboard / AdminLogin have their own dedicated aligned navbar
+  if (location.pathname.startsWith("/admin")) {
+    return null;
+  }
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();

@@ -51,12 +51,6 @@ export default function AdminLogin() {
     }
   };
 
-  const handleFillDemoAdmin = () => {
-    setEmail('admin@eventhub.com');
-    setPassword('Admin@123456');
-    toast.success('Admin demo credentials populated.');
-  };
-
   return (
     <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-center py-16 sm:px-6 lg:px-8 relative overflow-hidden">
       <SEO
@@ -133,18 +127,6 @@ export default function AdminLogin() {
               )}
             </button>
           </form>
-
-          {/* Seed demo quick-fill helper */}
-          <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-            <span>Seeded admin credentials:</span>
-            <button
-              type="button"
-              onClick={handleFillDemoAdmin}
-              className="text-purple-400 hover:text-purple-300 font-semibold underline cursor-pointer"
-            >
-              Fill Demo Admin
-            </button>
-          </div>
 
           <div className="p-3.5 rounded-2xl bg-purple-950/40 border border-purple-900/40 text-[11px] text-purple-300 flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5" />

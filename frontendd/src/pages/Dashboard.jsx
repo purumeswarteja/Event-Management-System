@@ -703,7 +703,7 @@ export default function Dashboard() {
                     {(stats?.upcomingRegistrations || []).map((r) => (
                       <div
                         key={r._id}
-                        className="bg-white p-4 rounded-2xl border border-slate-800 flex items-center justify-between hover:border-purple-300 transition-colors shadow-sm"
+                        className="bg-slate-900 p-4 rounded-2xl border border-slate-800 flex items-center justify-between hover:border-purple-500/40 transition-colors shadow-sm"
                       >
                         <div className="space-y-1">
                           <h4 className="font-bold text-sm text-white truncate max-w-xs">
@@ -905,10 +905,10 @@ export default function Dashboard() {
                 ))}
               </div>
             ) : exploreEvents.length === 0 ? (
-              <div className="bg-white p-12 rounded-3xl border border-slate-800 text-center space-y-3">
-                <Calendar className="w-12 h-12 text-gray-300 mx-auto" />
-                <h4 className="text-base font-bold text-slate-300">No events matched your search.</h4>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <div className="bg-slate-900 p-12 rounded-3xl border border-slate-800 text-center space-y-3">
+                <Calendar className="w-12 h-12 text-slate-600 mx-auto" />
+                <h4 className="text-base font-bold text-slate-200">No events matched your search.</h4>
+                <p className="text-xs text-slate-400 max-w-sm mx-auto">
                   Try adjusting your search keywords, clear the category filters, or create your own event!
                 </p>
                 <button
@@ -919,7 +919,7 @@ export default function Dashboard() {
                     setLocationFilter("");
                     fetchExploreEvents({ search: "", category: "All", dateFilter: "all", location: "" });
                   }}
-                  className="px-4 py-2 rounded-xl bg-purple-950/80 text-purple-300 border border-purple-800/40 font-semibold text-xs hover:bg-purple-100 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-purple-950/80 text-purple-300 border border-purple-800/40 font-semibold text-xs hover:bg-purple-900/60 cursor-pointer"
                 >
                   Clear Filters
                 </button>
@@ -1155,10 +1155,10 @@ export default function Dashboard() {
                 <p className="text-xs text-slate-400">Loading your registrations...</p>
               </div>
             ) : myRegistrations.length === 0 ? (
-              <div className="bg-white p-12 rounded-3xl border border-slate-800 text-center space-y-3">
-                <ClipboardList className="w-12 h-12 text-gray-300 mx-auto" />
-                <h4 className="text-base font-bold text-slate-300">No Registrations Yet</h4>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <div className="bg-slate-900 p-12 rounded-3xl border border-slate-800 text-center space-y-3">
+                <ClipboardList className="w-12 h-12 text-slate-600 mx-auto" />
+                <h4 className="text-base font-bold text-slate-200">No Registrations Yet</h4>
+                <p className="text-xs text-slate-400 max-w-sm mx-auto">
                   Browse public events on EventHub and register to get your QR tickets.
                 </p>
                 <button
@@ -1273,10 +1273,10 @@ export default function Dashboard() {
                 <p className="text-xs text-slate-400">Loading your tickets...</p>
               </div>
             ) : myTickets.length === 0 ? (
-              <div className="bg-white p-12 rounded-3xl border border-slate-800 text-center space-y-3">
-                <Ticket className="w-12 h-12 text-gray-300 mx-auto" />
-                <h4 className="text-base font-bold text-slate-300">No Tickets Found</h4>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <div className="bg-slate-900 p-12 rounded-3xl border border-slate-800 text-center space-y-3">
+                <Ticket className="w-12 h-12 text-slate-600 mx-auto" />
+                <h4 className="text-base font-bold text-slate-200">No Tickets Found</h4>
+                <p className="text-xs text-slate-400 max-w-sm mx-auto">
                   When you register for an event, your unique QR ticket pass will automatically appear here.
                 </p>
                 <button
@@ -1295,11 +1295,11 @@ export default function Dashboard() {
                   return (
                     <div
                       key={t.ticketId}
-                      className="bg-white rounded-3xl border-2 border-purple-100 hover:border-purple-300 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5"
+                      className="bg-slate-900 rounded-3xl border border-slate-800 hover:border-purple-500/40 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5"
                     >
                       <div className="space-y-4 text-center">
                         <div className="flex items-center justify-between pb-3 border-b border-dashed border-slate-800">
-                          <span className="font-bold text-xs text-purple-900">EventHub Pass</span>
+                          <span className="font-bold text-xs text-purple-300">EventHub Pass</span>
                           {isChecked ? (
                             <span className="px-2 py-0.5 rounded-full bg-blue-950/80 text-blue-300 border border-blue-800/40 text-[10px] font-bold border border-blue-200">
                               Checked In
@@ -1604,10 +1604,10 @@ export default function Dashboard() {
                 <p className="text-xs text-slate-400">Loading your events...</p>
               </div>
             ) : myEvents.length === 0 ? (
-              <div className="bg-white p-12 rounded-3xl border border-slate-800 text-center space-y-3">
-                <CalendarDays className="w-12 h-12 text-gray-300 mx-auto" />
-                <h4 className="text-base font-bold text-slate-300">No Events Created Yet</h4>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <div className="bg-slate-900 p-12 rounded-3xl border border-slate-800 text-center space-y-3">
+                <CalendarDays className="w-12 h-12 text-slate-600 mx-auto" />
+                <h4 className="text-base font-bold text-slate-200">No Events Created Yet</h4>
+                <p className="text-xs text-slate-400 max-w-sm mx-auto">
                   You haven't created any events yet. Publish an event to start accepting registrations and scanning QR tickets!
                 </p>
                 <button
@@ -1688,12 +1688,12 @@ export default function Dashboard() {
 
                         {/* Changes Requested Box */}
                         {ev.approvalStatus === "changes_requested" && (
-                          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
-                            <p className="font-bold flex items-center gap-1 text-amber-900">
-                              <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+                          <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-800/40 text-xs text-amber-200 space-y-2">
+                            <p className="font-bold flex items-center gap-1 text-amber-300">
+                              <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
                               Admin Requested Modifications:
                             </p>
-                            <p className="italic bg-white/70 p-2.5 rounded-lg border border-amber-200/60 text-slate-800">
+                            <p className="italic bg-slate-950/60 p-2.5 rounded-lg border border-amber-800/30 text-amber-100">
                               "{ev.requestedChanges}"
                             </p>
                             <button

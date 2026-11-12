@@ -256,7 +256,7 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
             onClick={() => setActiveTab("camera")}
             className={`flex-1 py-3 text-center border-b-2 transition-all ${
               activeTab === "camera"
-                ? "border-purple-600 text-purple-700 bg-white"
+                ? "border-purple-500 text-purple-300 bg-slate-900"
                 : "border-transparent text-slate-400 hover:text-slate-300"
             }`}
           >
@@ -266,7 +266,7 @@ export default function QRScannerModal({ event, isOpen, onClose, onCheckInSucces
             onClick={() => setActiveTab("manual")}
             className={`flex-1 py-3 text-center border-b-2 transition-all ${
               activeTab === "manual"
-                ? "border-purple-600 text-purple-700 bg-white"
+                ? "border-purple-500 text-purple-300 bg-slate-900"
                 : "border-transparent text-slate-400 hover:text-slate-300"
             }`}
           >
