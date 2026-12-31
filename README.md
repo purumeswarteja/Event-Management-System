@@ -52,7 +52,7 @@ EventHub is an end-to-end full-stack MERN (MongoDB, Express, React, Node.js) pla
 │   ├── uploads/             # Static file storage for event posters
 │   └── package.json
 │
-├── Frontendd/
+├── frontend/
 │   ├── src/
 │   │   ├── components/      # Modals, Navbar, Hero, and UI components
 │   │   ├── context/         # AuthContext and state providers
@@ -75,7 +75,7 @@ npm run install:all
 Or manually:
 ```bash
 cd backend && npm install
-cd ../Frontendd && npm install
+cd ../frontend && npm install
 ```
 
 ### 2. Configure Environment Variables
